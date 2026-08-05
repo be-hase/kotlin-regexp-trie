@@ -1,0 +1,167 @@
+package dev.hsbrysk.regexptrie
+
+/**
+ * Builds an optimized regular expression from a set of words, using a trie to factor out common
+ * prefixes. For example, `foobar`, `fooxar`, `foozap` and `fooza` become
+ * `(?:foo(?:bar|xar|zap?))`, which matches without the heavy backtracking a naive
+ * `foobar|fooxar|foozap|fooza` alternation can trigger.
+ *
+ * This is a Kotlin Multiplatform port of Perl's
+ * [Regexp::Trie](https://metacpan.org/pod/Regexp::Trie). The generated pattern only uses
+ * non-capturing groups `(?:...)`, alternation `|`, character classes `[...]` and the `?`
+ * quantifier, and every meta character is escaped individually, so the output is identical and
+ * valid on every Kotlin platform (JVM, JS, Wasm, Native).
+ *
+ * Words are added per code point, so words containing surrogate pairs (e.g. emoji) are handled
+ * correctly on all platforms.
+ *
+ * An empty trie produces `(?!)`, a pattern that matches nothing.
+ *
+ * Instances are mutable builders and are not thread-safe.
+ */
+public class RegexpTrie {
+    private val root = TrieNode()
+
+    /**
+     * Adds [word] to the trie. Adding the same word twice is a no-op.
+     */
+    public fun add(word: String): RegexpTrie {
+        var node = root
+        var index = 0
+        while (index < word.length) {
+            val end = if (word.hasSurrogatePairAt(index)) index + 2 else index + 1
+            node = node.children.getOrPut(word.substring(index, end)) { TrieNode() }
+            index = end
+        }
+        node.isTerminal = true
+        return this
+    }
+
+    /**
+     * Adds all [words] to the trie.
+     */
+    public fun addAll(words: Iterable<String>): RegexpTrie {
+        words.forEach { add(it) }
+        return this
+    }
+
+    /**
+     * Returns the optimized regular expression pattern for all added words, e.g.
+     * `(?:foo(?:bar|xar|zap?))`. The output is deterministic: it depends only on the set of added
+     * words, not on their insertion order. The pattern is always wrapped in a non-capturing group,
+     * so it can be safely embedded in a larger pattern.
+     */
+    public fun toRegexString(): String {
+        if (!root.isTerminal && root.children.isEmpty()) {
+            return MATCH_NOTHING
+        }
+        val body = buildPattern(root) ?: ""
+        // When the root is not terminal, a body starting with "(?:" can only be a single group
+        // wrapping the whole pattern (alternatives always start with an escaped literal), so
+        // wrapping it again would be redundant.
+        return if (!root.isTerminal && body.startsWith("(?:")) body else "(?:$body)"
+    }
+
+    /**
+     * Compiles [toRegexString] into a [Regex] with the given [options].
+     */
+    public fun toRegex(options: Set<RegexOption> = emptySet()): Regex = Regex(toRegexString(), options)
+
+    /**
+     * Returns the pattern matching every word stored under [node], or `null` when [node] is a leaf
+     * (i.e. it only matches the empty suffix).
+     */
+    private fun buildPattern(node: TrieNode): String? {
+        if (node.children.isEmpty()) {
+            return null
+        }
+
+        val alternatives = mutableListOf<String>()
+        // Single BMP characters leading to a leaf; they can be merged into one character class.
+        // Surrogate pair edges are excluded: half of a pair inside `[...]` would no longer match
+        // the original code point (JVM matches classes per code point, JS per UTF-16 unit).
+        val charClassChars = mutableListOf<Char>()
+        for ((edge, child) in node.children.entries.sortedBy { it.key }) {
+            val sub = buildPattern(child)
+            if (sub == null && edge.length == 1) {
+                charClassChars.add(edge[0])
+            } else {
+                alternatives.add(escapeLiteral(edge) + (sub ?: ""))
+            }
+        }
+
+        val (combined, isAtom) = combine(alternatives, charClassChars)
+        return when {
+            !node.isTerminal -> combined
+            // A quantifier can be appended directly only to a single atom (a possibly escaped
+            // character, a character class or a group); anything else must be grouped first.
+            isAtom -> "$combined?"
+            else -> "(?:$combined)?"
+        }
+    }
+
+    private fun combine(
+        alternatives: List<String>,
+        charClassChars: List<Char>,
+    ): Pair<String, Boolean> {
+        val all = alternatives.toMutableList()
+        when {
+            charClassChars.size == 1 -> all.add(escapeLiteral(charClassChars[0].toString()))
+            charClassChars.size > 1 -> all.add(charClassChars.joinToString("", "[", "]") { escapeInCharClass(it) })
+        }
+        return if (all.size == 1) {
+            // The only entry is an atom when it came from the character class candidates.
+            all[0] to alternatives.isEmpty()
+        } else {
+            all.joinToString("|", "(?:", ")") to true
+        }
+    }
+
+    private fun escapeLiteral(edge: String): String =
+        if (edge.length == 1 && edge[0] in META_CHARS) "\\" + edge else edge
+
+    private fun escapeInCharClass(char: Char): String =
+        if (char in META_CHARS_IN_CHAR_CLASS) "\\" + char else char.toString()
+
+    private class TrieNode {
+        val children: MutableMap<String, TrieNode> = mutableMapOf()
+        var isTerminal: Boolean = false
+    }
+
+    public companion object {
+        // Do not use `Regex.escape`; on the JVM it produces `\Q...\E` blocks, which would make the
+        // generated pattern differ between platforms. Escaping each meta character individually
+        // keeps the output identical everywhere.
+        private const val META_CHARS = "\\^\$.|?*+()[]{}"
+        private const val META_CHARS_IN_CHAR_CLASS = "\\]^-["
+
+        // A negative lookahead that can never succeed; the conventional "match nothing" pattern.
+        private const val MATCH_NOTHING = "(?!)"
+
+        /**
+         * Creates a [RegexpTrie] containing all [words].
+         */
+        public fun of(vararg words: String): RegexpTrie = RegexpTrie().addAll(words.asIterable())
+
+        /**
+         * Creates a [RegexpTrie] containing all [words].
+         */
+        public fun of(words: Iterable<String>): RegexpTrie = RegexpTrie().addAll(words)
+
+        /**
+         * Returns a [Regex] matching exactly the given [words].
+         */
+        public fun union(vararg words: String): Regex = of(*words).toRegex()
+
+        /**
+         * Returns a [Regex] matching exactly the given [words], compiled with [options].
+         */
+        public fun union(
+            words: Iterable<String>,
+            options: Set<RegexOption> = emptySet(),
+        ): Regex = of(words).toRegex(options)
+    }
+}
+
+private fun String.hasSurrogatePairAt(index: Int): Boolean =
+    this[index].isHighSurrogate() && index + 1 < length && this[index + 1].isLowSurrogate()

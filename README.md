@@ -1,1 +1,111 @@
 # kotlin-regexp-trie
+
+[![Maven Central](https://img.shields.io/maven-central/v/dev.hsbrysk/regexp-trie)](https://central.sonatype.com/artifact/dev.hsbrysk/regexp-trie)
+[![CI](https://github.com/be-hase/kotlin-regexp-trie/actions/workflows/ci.yml/badge.svg)](https://github.com/be-hase/kotlin-regexp-trie/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/be-hase/kotlin-regexp-trie/graph/badge.svg)](https://codecov.io/gh/be-hase/kotlin-regexp-trie)
+
+A Kotlin Multiplatform port of Perl's [Regexp::Trie](https://metacpan.org/pod/Regexp::Trie):
+builds an optimized regular expression from a set of words, using a trie to factor out common
+prefixes.
+
+```text
+foobar|fooxar|foozap|fooza      # naive alternation: backtracks on every word
+(?:foo(?:bar|xar|zap?))         # kotlin-regexp-trie: shares the "foo" prefix
+```
+
+Matching a large keyword list with a naive alternation forces the regex engine to re-try each
+alternative from the same position. The trie-generated pattern shares common prefixes, which makes
+matching dramatically faster for large word lists.
+
+## Installation
+
+```kotlin
+// build.gradle.kts
+dependencies {
+    implementation("dev.hsbrysk:regexp-trie:<version>")
+}
+```
+
+For a Kotlin Multiplatform project, add it to `commonMain`:
+
+```kotlin
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("dev.hsbrysk:regexp-trie:<version>")
+        }
+    }
+}
+```
+
+## Usage
+
+```kotlin
+import dev.hsbrysk.regexptrie.RegexpTrie
+
+// One-shot: build a Regex from words
+val regex = RegexpTrie.union("foobar", "fooxar", "foozap", "fooza")
+regex.containsMatchIn("I said foozap!")  // true
+
+// Builder style
+val trie = RegexpTrie()
+    .add("foobar")
+    .addAll(listOf("fooxar", "foozap", "fooza"))
+
+trie.toRegexString()                            // "(?:foo(?:bar|xar|zap?))"
+trie.toRegex()                                  // Regex
+trie.toRegex(setOf(RegexOption.IGNORE_CASE))    // Regex with options
+
+// Embed the pattern in a larger expression
+val anchored = Regex("^" + trie.toRegexString() + "$")
+```
+
+## Details
+
+- **Deterministic output** — the generated pattern depends only on the set of words, not on their
+  insertion order.
+- **Safe to embed** — the pattern is always wrapped in a non-capturing group and contains no
+  capturing groups.
+- **Empty trie** — produces `(?!)`, a pattern that matches nothing. So
+  `RegexpTrie.union(emptyList())` is a Regex that never matches.
+- **Empty string** — adding `""` makes the whole pattern optional, e.g.
+  `RegexpTrie.of("foo", "")` produces `(?:(?:foo)?)`.
+- **Portable escaping** — each regex meta character is escaped individually (no platform-specific
+  constructs like the JVM's `\Q...\E`), so the generated pattern is identical and valid on every
+  Kotlin platform.
+- **Code-point aware** — words are processed per code point, so surrogate pairs (e.g. emoji) are
+  never split across a character class: `RegexpTrie.of("😀", "😁")` produces `(?:😀|😁)`, not a
+  broken `[😀😁]`.
+
+## Benchmark
+
+Scanning text for a 1,000-word keyword list is **~27× faster on the JVM, ~54× on Kotlin/Native
+and ~93× on Wasm** than a naive `word1|word2|...` alternation (on JS the gap is smaller because
+V8 already optimizes alternations aggressively). See [benchmark/RESULTS.md](benchmark/RESULTS.md)
+for full results and methodology.
+
+## Supported platforms
+
+All Kotlin targets. The implementation is pure common code with zero dependencies.
+
+| Platform | Targets |
+|---|---|
+| JVM | `jvm` |
+| JS | `js` |
+| Wasm | `wasmJs`, `wasmWasi` |
+| macOS / iOS | `macosX64`, `macosArm64`, `iosArm64`, `iosX64`, `iosSimulatorArm64` |
+| watchOS / tvOS | `watchosArm32`, `watchosArm64`, `watchosX64`, `watchosSimulatorArm64`, `watchosDeviceArm64`, `tvosArm64`, `tvosX64`, `tvosSimulatorArm64` |
+| Linux / Windows | `linuxX64`, `linuxArm64`, `mingwX64` |
+| Android Native | `androidNativeArm32`, `androidNativeArm64`, `androidNativeX86`, `androidNativeX64` |
+
+## Credits
+
+This library follows a long line of Regexp::Trie ports:
+
+- [Regexp::Trie](https://metacpan.org/pod/Regexp::Trie) (Perl) by Dan Kogai
+- [regexp_trie](https://github.com/gfx/ruby-regexp_trie) (Ruby) by gfx
+- [regexp-trie](https://github.com/tokuhirom/regexp-trie) (Java) by tokuhirom
+
+## License
+
+[MIT License](LICENSE)
