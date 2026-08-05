@@ -9,12 +9,6 @@ plugins {
     id("conventions.dokka")
 }
 
-// The signing key is injected via ORG_GRADLE_PROJECT_signingInMemoryKey in CI. Skip signing when
-// it is absent so that publishToMavenLocal works on a developer machine.
-tasks.withType<Sign>().configureEach {
-    onlyIf { providers.gradleProperty("signingInMemoryKey").isPresent }
-}
-
 mavenPublishing {
     publishToMavenCentral()
     signAllPublications()

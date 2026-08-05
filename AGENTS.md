@@ -32,6 +32,11 @@ kotlin-regexp-trie is a Kotlin Multiplatform port of Perl's Regexp::Trie. It bui
 # Update ABI reference dumps (run after changing public API; commit regexp-trie/api/*)
 ./gradlew updateKotlinAbi
 
+# Verify publish artifacts locally. Keep the default latest-SNAPSHOT version: signing is skipped
+# for SNAPSHOT versions, while a release version (-PpublishVersion=X.Y.Z) requires the PGP key
+# (only available in CI).
+./gradlew publishToMavenLocal
+
 # Benchmarks (kotlinx-benchmark; results are recorded in benchmark/RESULTS.md)
 ./gradlew :benchmark:jvmBenchmark :benchmark:jsBenchmark :benchmark:wasmJsBenchmark :benchmark:macosArm64Benchmark
 ```
