@@ -36,7 +36,7 @@ class RegexpTrieBenchmark {
         // pattern's greedy quantifiers do; otherwise the two would match different ranges when
         // one keyword is a prefix of another.
         naiveRegex = Regex(words.sortedByDescending { it.length }.joinToString("|", "(?:", ")"))
-        trieRegex = RegexpTrie.of(words).toRegex()
+        trieRegex = RegexpTrie(words).toRegex()
         text = List(TEXT_TOKENS) { vocabulary.random(random) }.joinToString(" ")
     }
 
@@ -47,7 +47,7 @@ class RegexpTrieBenchmark {
     fun regexpTrieFindAll(): Int = trieRegex.findAll(text).count()
 
     @Benchmark
-    fun buildPattern(): String = RegexpTrie.of(words).toRegexString()
+    fun buildPattern(): String = RegexpTrie(words).toRegexString()
 
     private fun generateWords(
         count: Int,

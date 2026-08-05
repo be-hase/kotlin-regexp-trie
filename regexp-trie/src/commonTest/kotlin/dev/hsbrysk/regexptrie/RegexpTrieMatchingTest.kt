@@ -51,6 +51,9 @@ class RegexpTrieMatchingTest {
         assertTrue(regex.matches("FOO"))
         assertTrue(regex.matches("Bar"))
         assertFalse(regex.matches("baz"))
+
+        val singleOption = RegexpTrie("foo").toRegex(RegexOption.IGNORE_CASE)
+        assertTrue(singleOption.matches("FoO"))
     }
 
     @Test

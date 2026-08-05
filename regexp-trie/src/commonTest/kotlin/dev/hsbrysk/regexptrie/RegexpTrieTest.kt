@@ -8,60 +8,60 @@ import kotlin.test.assertTrue
 class RegexpTrieTest {
     @Test
     fun canonicalExample() {
-        val trie = RegexpTrie.of("foobar", "fooxar", "foozap", "fooza")
+        val trie = RegexpTrie("foobar", "fooxar", "foozap", "fooza")
         assertEquals("(?:foo(?:bar|xar|zap?))", trie.toRegexString())
     }
 
     @Test
     fun singleWord() {
-        assertEquals("(?:foo)", RegexpTrie.of("foo").toRegexString())
+        assertEquals("(?:foo)", RegexpTrie("foo").toRegexString())
     }
 
     @Test
     fun singleCharacterWord() {
-        assertEquals("(?:a)", RegexpTrie.of("a").toRegexString())
+        assertEquals("(?:a)", RegexpTrie("a").toRegexString())
     }
 
     @Test
     fun characterClassOptimization() {
-        assertEquals("(?:[abc])", RegexpTrie.of("a", "b", "c").toRegexString())
-        assertEquals("(?:a[bc])", RegexpTrie.of("ab", "ac").toRegexString())
+        assertEquals("(?:[abc])", RegexpTrie("a", "b", "c").toRegexString())
+        assertEquals("(?:a[bc])", RegexpTrie("ab", "ac").toRegexString())
     }
 
     @Test
     fun singleCharacterClassCandidateIsNotWrappedInClass() {
-        assertEquals("(?:ab)", RegexpTrie.of("ab").toRegexString())
+        assertEquals("(?:ab)", RegexpTrie("ab").toRegexString())
     }
 
     @Test
     fun optionalSuffix() {
-        assertEquals("(?:foo(?:bar)?)", RegexpTrie.of("foo", "foobar").toRegexString())
-        assertEquals("(?:zap?)", RegexpTrie.of("za", "zap").toRegexString())
-        assertEquals("(?:a[bc]?)", RegexpTrie.of("a", "ab", "ac").toRegexString())
+        assertEquals("(?:foo(?:bar)?)", RegexpTrie("foo", "foobar").toRegexString())
+        assertEquals("(?:zap?)", RegexpTrie("za", "zap").toRegexString())
+        assertEquals("(?:a[bc]?)", RegexpTrie("a", "ab", "ac").toRegexString())
     }
 
     @Test
     fun optionalAlternation() {
-        assertEquals("(?:a(?:bc|de)?)", RegexpTrie.of("a", "abc", "ade").toRegexString())
+        assertEquals("(?:a(?:bc|de)?)", RegexpTrie("a", "abc", "ade").toRegexString())
     }
 
     @Test
     fun mixedAlternativesAndCharacterClass() {
-        assertEquals("(?:ab|cd|[ef])", RegexpTrie.of("ab", "cd", "e", "f").toRegexString())
+        assertEquals("(?:ab|cd|[ef])", RegexpTrie("ab", "cd", "e", "f").toRegexString())
     }
 
     @Test
     fun deterministicOutputRegardlessOfInsertionOrder() {
         val words = listOf("foobar", "fooxar", "foozap", "fooza", "a", "ab", "ac")
-        val expected = RegexpTrie.of(words).toRegexString()
-        assertEquals(expected, RegexpTrie.of(words.reversed()).toRegexString())
-        assertEquals(expected, RegexpTrie.of(words.sortedDescending()).toRegexString())
+        val expected = RegexpTrie(words).toRegexString()
+        assertEquals(expected, RegexpTrie(words.reversed()).toRegexString())
+        assertEquals(expected, RegexpTrie(words.sortedDescending()).toRegexString())
     }
 
     @Test
     fun duplicateAddsAreIdempotent() {
-        val trie = RegexpTrie.of("foo", "foo", "bar")
-        assertEquals(RegexpTrie.of("foo", "bar").toRegexString(), trie.toRegexString())
+        val trie = RegexpTrie("foo", "foo", "bar")
+        assertEquals(RegexpTrie("foo", "bar").toRegexString(), trie.toRegexString())
     }
 
     @Test
@@ -90,21 +90,21 @@ class RegexpTrieTest {
 
     @Test
     fun emptyStringOnly() {
-        assertEquals("(?:)", RegexpTrie.of("").toRegexString())
+        assertEquals("(?:)", RegexpTrie("").toRegexString())
     }
 
     @Test
     fun emptyStringMakesWholePatternOptional() {
-        assertEquals("(?:(?:foo)?)", RegexpTrie.of("foo", "").toRegexString())
+        assertEquals("(?:(?:foo)?)", RegexpTrie("foo", "").toRegexString())
     }
 
     @Test
     fun emptyStringPatternsCompileAndMatch() {
-        val emptyOnly = RegexpTrie.of("").toRegex()
+        val emptyOnly = RegexpTrie("").toRegex()
         assertTrue(emptyOnly.matches(""))
         assertFalse(emptyOnly.matches("a"))
 
-        val optional = RegexpTrie.of("foo", "").toRegex()
+        val optional = RegexpTrie("foo", "").toRegex()
         assertTrue(optional.matches(""))
         assertTrue(optional.matches("foo"))
         assertFalse(optional.matches("f"))
@@ -113,7 +113,7 @@ class RegexpTrieTest {
     @Test
     fun veryLongWordDoesNotOverflowTheStack() {
         val word = "a".repeat(10_000)
-        val trie = RegexpTrie.of(word, word + "b")
+        val trie = RegexpTrie(word, word + "b")
         assertEquals("(?:${word}b?)", trie.toRegexString())
         assertTrue(trie.toRegex().matches(word))
     }

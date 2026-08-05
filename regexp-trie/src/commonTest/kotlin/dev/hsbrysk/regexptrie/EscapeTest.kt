@@ -8,20 +8,20 @@ import kotlin.test.assertTrue
 class EscapeTest {
     @Test
     fun metaCharactersAreEscaped() {
-        assertEquals("""(?:a\.b)""", RegexpTrie.of("a.b").toRegexString())
-        assertEquals("""(?:a\+b\*c)""", RegexpTrie.of("a+b*c").toRegexString())
-        assertEquals("""(?:\^foo\$)""", RegexpTrie.of("^foo$").toRegexString())
-        assertEquals("""(?:a\|b)""", RegexpTrie.of("a|b").toRegexString())
-        assertEquals("""(?:\(x\))""", RegexpTrie.of("(x)").toRegexString())
-        assertEquals("""(?:\[x\])""", RegexpTrie.of("[x]").toRegexString())
-        assertEquals("""(?:\{x\})""", RegexpTrie.of("{x}").toRegexString())
-        assertEquals("""(?:a\\b)""", RegexpTrie.of("""a\b""").toRegexString())
-        assertEquals("""(?:a\?)""", RegexpTrie.of("a?").toRegexString())
+        assertEquals("""(?:a\.b)""", RegexpTrie("a.b").toRegexString())
+        assertEquals("""(?:a\+b\*c)""", RegexpTrie("a+b*c").toRegexString())
+        assertEquals("""(?:\^foo\$)""", RegexpTrie("^foo$").toRegexString())
+        assertEquals("""(?:a\|b)""", RegexpTrie("a|b").toRegexString())
+        assertEquals("""(?:\(x\))""", RegexpTrie("(x)").toRegexString())
+        assertEquals("""(?:\[x\])""", RegexpTrie("[x]").toRegexString())
+        assertEquals("""(?:\{x\})""", RegexpTrie("{x}").toRegexString())
+        assertEquals("""(?:a\\b)""", RegexpTrie("""a\b""").toRegexString())
+        assertEquals("""(?:a\?)""", RegexpTrie("a?").toRegexString())
     }
 
     @Test
     fun singleMetaCharacterWord() {
-        val trie = RegexpTrie.of(".")
+        val trie = RegexpTrie(".")
         assertEquals("""(?:\.)""", trie.toRegexString())
         assertTrue(trie.toRegex().matches("."))
         assertFalse(trie.toRegex().matches("x"))
@@ -30,9 +30,9 @@ class EscapeTest {
     @Test
     fun metaCharactersInsideCharacterClass() {
         // `-`(0x2D), `]`(0x5D), `^`(0x5E) sorted by code point; all must be escaped in a class.
-        assertEquals("""(?:a[\-\]\^])""", RegexpTrie.of("a-", "a]", "a^").toRegexString())
+        assertEquals("""(?:a[\-\]\^])""", RegexpTrie("a-", "a]", "a^").toRegexString())
         // `.` and `|` need no escaping inside a class.
-        assertEquals("(?:[.|])", RegexpTrie.of(".", "|").toRegexString())
+        assertEquals("(?:[.|])", RegexpTrie(".", "|").toRegexString())
     }
 
     @Test

@@ -7,18 +7,18 @@
 
 // Library unique name: <dev.hsbrysk:regexp-trie>
 final class dev.hsbrysk.regexptrie/RegexpTrie { // dev.hsbrysk.regexptrie/RegexpTrie|null[0]
-    constructor <init>() // dev.hsbrysk.regexptrie/RegexpTrie.<init>|<init>(){}[0]
+    constructor <init>(kotlin.collections/Iterable<kotlin/String>) // dev.hsbrysk.regexptrie/RegexpTrie.<init>|<init>(kotlin.collections.Iterable<kotlin.String>){}[0]
+    constructor <init>(kotlin/Array<out kotlin/String>...) // dev.hsbrysk.regexptrie/RegexpTrie.<init>|<init>(kotlin.Array<out|kotlin.String>...){}[0]
 
     final fun (kotlin/String).unaryPlus() // dev.hsbrysk.regexptrie/RegexpTrie.unaryPlus|unaryPlus@kotlin.String(){}[0]
     final fun add(kotlin/String): dev.hsbrysk.regexptrie/RegexpTrie // dev.hsbrysk.regexptrie/RegexpTrie.add|add(kotlin.String){}[0]
     final fun addAll(kotlin.collections/Iterable<kotlin/String>): dev.hsbrysk.regexptrie/RegexpTrie // dev.hsbrysk.regexptrie/RegexpTrie.addAll|addAll(kotlin.collections.Iterable<kotlin.String>){}[0]
     final fun toRegex(kotlin.collections/Set<kotlin.text/RegexOption> = ...): kotlin.text/Regex // dev.hsbrysk.regexptrie/RegexpTrie.toRegex|toRegex(kotlin.collections.Set<kotlin.text.RegexOption>){}[0]
+    final fun toRegex(kotlin.text/RegexOption): kotlin.text/Regex // dev.hsbrysk.regexptrie/RegexpTrie.toRegex|toRegex(kotlin.text.RegexOption){}[0]
     final fun toRegexString(): kotlin/String // dev.hsbrysk.regexptrie/RegexpTrie.toRegexString|toRegexString(){}[0]
     final fun toString(): kotlin/String // dev.hsbrysk.regexptrie/RegexpTrie.toString|toString(){}[0]
 
     final object Companion { // dev.hsbrysk.regexptrie/RegexpTrie.Companion|null[0]
-        final fun of(kotlin.collections/Iterable<kotlin/String>): dev.hsbrysk.regexptrie/RegexpTrie // dev.hsbrysk.regexptrie/RegexpTrie.Companion.of|of(kotlin.collections.Iterable<kotlin.String>){}[0]
-        final fun of(kotlin/Array<out kotlin/String>...): dev.hsbrysk.regexptrie/RegexpTrie // dev.hsbrysk.regexptrie/RegexpTrie.Companion.of|of(kotlin.Array<out|kotlin.String>...){}[0]
         final fun union(kotlin.collections/Iterable<kotlin/String>, kotlin.collections/Set<kotlin.text/RegexOption> = ...): kotlin.text/Regex // dev.hsbrysk.regexptrie/RegexpTrie.Companion.union|union(kotlin.collections.Iterable<kotlin.String>;kotlin.collections.Set<kotlin.text.RegexOption>){}[0]
         final fun union(kotlin/Array<out kotlin/String>..., kotlin.collections/Set<kotlin.text/RegexOption> = ...): kotlin.text/Regex // dev.hsbrysk.regexptrie/RegexpTrie.Companion.union|union(kotlin.Array<out|kotlin.String>...;kotlin.collections.Set<kotlin.text.RegexOption>){}[0]
     }

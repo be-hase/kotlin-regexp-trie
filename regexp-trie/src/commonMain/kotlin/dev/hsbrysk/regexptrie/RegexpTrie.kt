@@ -19,9 +19,20 @@ package dev.hsbrysk.regexptrie
  *
  * Instances are mutable builders and are not thread-safe.
  */
-public class RegexpTrie {
+public class RegexpTrie public constructor(vararg words: String) {
     private val root = TrieNode()
     private var wordCount = 0
+
+    /**
+     * Creates a [RegexpTrie] containing all [words].
+     */
+    public constructor(words: Iterable<String>) : this() {
+        addAll(words)
+    }
+
+    init {
+        words.forEach { add(it) }
+    }
 
     /**
      * Adds [word] to the trie. Adding the same word twice is a no-op.
@@ -85,6 +96,12 @@ public class RegexpTrie {
      * platform's Regex engine and may differ slightly between platforms.
      */
     public fun toRegex(options: Set<RegexOption> = emptySet()): Regex = Regex(toRegexString(), options)
+
+    /**
+     * Compiles [toRegexString] into a [Regex] with the given [option].
+     * See the [Set] overload of [toRegex] for the supported options.
+     */
+    public fun toRegex(option: RegexOption): Regex = toRegex(setOf(option))
 
     override fun toString(): String = "RegexpTrie(wordCount=$wordCount)"
 
@@ -165,23 +182,13 @@ public class RegexpTrie {
         private const val MATCH_NOTHING = "(?!)"
 
         /**
-         * Creates a [RegexpTrie] containing all [words].
-         */
-        public fun of(vararg words: String): RegexpTrie = RegexpTrie().addAll(words.asIterable())
-
-        /**
-         * Creates a [RegexpTrie] containing all [words].
-         */
-        public fun of(words: Iterable<String>): RegexpTrie = RegexpTrie().addAll(words)
-
-        /**
          * Returns a [Regex] matching exactly the given [words], compiled with [options].
          * See [toRegex] for the supported options.
          */
         public fun union(
             vararg words: String,
             options: Set<RegexOption> = emptySet(),
-        ): Regex = of(*words).toRegex(options)
+        ): Regex = RegexpTrie(*words).toRegex(options)
 
         /**
          * Returns a [Regex] matching exactly the given [words], compiled with [options].
@@ -190,7 +197,7 @@ public class RegexpTrie {
         public fun union(
             words: Iterable<String>,
             options: Set<RegexOption> = emptySet(),
-        ): Regex = of(words).toRegex(options)
+        ): Regex = RegexpTrie(words).toRegex(options)
     }
 }
 

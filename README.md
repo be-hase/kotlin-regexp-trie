@@ -47,21 +47,24 @@ import dev.hsbrysk.regexptrie.RegexpTrie
 val regex = RegexpTrie.union("foobar", "fooxar", "foozap", "fooza")
 regex.containsMatchIn("I said foozap!")  // true
 
+// Constructor
+val trie = RegexpTrie("foobar", "fooxar", "foozap", "fooza")
+
 // DSL style
-val trie = buildRegexpTrie {
+val trie2 = buildRegexpTrie {
     +"foobar"
     +"fooxar"
     addAll(listOf("foozap", "fooza"))
 }
 
-// Builder style
-val trie2 = RegexpTrie()
+// Incremental
+val trie3 = RegexpTrie()
     .add("foobar")
     .addAll(listOf("fooxar", "foozap", "fooza"))
 
-trie.toRegexString()                            // "(?:foo(?:bar|xar|zap?))"
-trie.toRegex()                                  // Regex
-trie.toRegex(setOf(RegexOption.IGNORE_CASE))    // Regex with options
+trie.toRegexString()                     // "(?:foo(?:bar|xar|zap?))"
+trie.toRegex()                           // Regex
+trie.toRegex(RegexOption.IGNORE_CASE)    // Regex with options
 
 // Embed the pattern in a larger expression
 val anchored = Regex("^" + trie.toRegexString() + "$")
@@ -77,12 +80,12 @@ val anchored = Regex("^" + trie.toRegexString() + "$")
   `RegexpTrie.union(emptyList())` is a Regex that never matches. (This is the one pattern you
   should not append a quantifier to when embedding: `(?!)?` matches the empty string.)
 - **Empty string** — adding `""` makes the whole pattern optional, e.g.
-  `RegexpTrie.of("foo", "")` produces `(?:(?:foo)?)`.
+  `RegexpTrie("foo", "")` produces `(?:(?:foo)?)`.
 - **Portable escaping** — each regex meta character is escaped individually (no platform-specific
   constructs like the JVM's `\Q...\E`), so the generated pattern is identical and valid on every
   Kotlin platform.
 - **Code-point aware** — words are processed per code point, so surrogate pairs (e.g. emoji) are
-  never split across a character class: `RegexpTrie.of("😀", "😁")` produces `(?:😀|😁)`, not a
+  never split across a character class: `RegexpTrie("😀", "😁")` produces `(?:😀|😁)`, not a
   broken `[😀😁]`.
 
 ## Benchmark
