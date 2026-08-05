@@ -6,6 +6,7 @@ public final class dev/hsbrysk/regexptrie/RegexpTrie {
 	public final fun toRegex (Ljava/util/Set;)Lkotlin/text/Regex;
 	public static synthetic fun toRegex$default (Ldev/hsbrysk/regexptrie/RegexpTrie;Ljava/util/Set;ILjava/lang/Object;)Lkotlin/text/Regex;
 	public final fun toRegexString ()Ljava/lang/String;
+	public final fun unaryPlus (Ljava/lang/String;)V
 }
 
 public final class dev/hsbrysk/regexptrie/RegexpTrie$Companion {
@@ -14,5 +15,9 @@ public final class dev/hsbrysk/regexptrie/RegexpTrie$Companion {
 	public final fun union (Ljava/lang/Iterable;Ljava/util/Set;)Lkotlin/text/Regex;
 	public final fun union ([Ljava/lang/String;)Lkotlin/text/Regex;
 	public static synthetic fun union$default (Ldev/hsbrysk/regexptrie/RegexpTrie$Companion;Ljava/lang/Iterable;Ljava/util/Set;ILjava/lang/Object;)Lkotlin/text/Regex;
+}
+
+public final class dev/hsbrysk/regexptrie/RegexpTrieKt {
+	public static final fun buildRegexpTrie (Lkotlin/jvm/functions/Function1;)Ldev/hsbrysk/regexptrie/RegexpTrie;
 }
 

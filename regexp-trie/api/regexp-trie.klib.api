@@ -9,6 +9,7 @@
 final class dev.hsbrysk.regexptrie/RegexpTrie { // dev.hsbrysk.regexptrie/RegexpTrie|null[0]
     constructor <init>() // dev.hsbrysk.regexptrie/RegexpTrie.<init>|<init>(){}[0]
 
+    final fun (kotlin/String).unaryPlus() // dev.hsbrysk.regexptrie/RegexpTrie.unaryPlus|unaryPlus@kotlin.String(){}[0]
     final fun add(kotlin/String): dev.hsbrysk.regexptrie/RegexpTrie // dev.hsbrysk.regexptrie/RegexpTrie.add|add(kotlin.String){}[0]
     final fun addAll(kotlin.collections/Iterable<kotlin/String>): dev.hsbrysk.regexptrie/RegexpTrie // dev.hsbrysk.regexptrie/RegexpTrie.addAll|addAll(kotlin.collections.Iterable<kotlin.String>){}[0]
     final fun toRegex(kotlin.collections/Set<kotlin.text/RegexOption> = ...): kotlin.text/Regex // dev.hsbrysk.regexptrie/RegexpTrie.toRegex|toRegex(kotlin.collections.Set<kotlin.text.RegexOption>){}[0]
@@ -21,3 +22,5 @@ final class dev.hsbrysk.regexptrie/RegexpTrie { // dev.hsbrysk.regexptrie/Regexp
         final fun union(kotlin/Array<out kotlin/String>...): kotlin.text/Regex // dev.hsbrysk.regexptrie/RegexpTrie.Companion.union|union(kotlin.Array<out|kotlin.String>...){}[0]
     }
 }
+
+final fun dev.hsbrysk.regexptrie/buildRegexpTrie(kotlin/Function1<dev.hsbrysk.regexptrie/RegexpTrie, kotlin/Unit>): dev.hsbrysk.regexptrie/RegexpTrie // dev.hsbrysk.regexptrie/buildRegexpTrie|buildRegexpTrie(kotlin.Function1<dev.hsbrysk.regexptrie.RegexpTrie,kotlin.Unit>){}[0]

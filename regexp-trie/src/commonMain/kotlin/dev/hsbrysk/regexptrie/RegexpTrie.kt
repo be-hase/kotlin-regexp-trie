@@ -46,6 +46,13 @@ public class RegexpTrie {
     }
 
     /**
+     * Adds this string to the trie; DSL sugar for [add] inside [buildRegexpTrie].
+     */
+    public operator fun String.unaryPlus() {
+        add(this)
+    }
+
+    /**
      * Returns the optimized regular expression pattern for all added words, e.g.
      * `(?:foo(?:bar|xar|zap?))`. The output is deterministic: it depends only on the set of added
      * words, not on their insertion order. The pattern is always wrapped in a non-capturing group,
@@ -162,6 +169,19 @@ public class RegexpTrie {
         ): Regex = of(words).toRegex(options)
     }
 }
+
+/**
+ * Builds a [RegexpTrie] with a DSL, in the style of [buildString]:
+ *
+ * ```kotlin
+ * val regex = buildRegexpTrie {
+ *     +"foobar"
+ *     +"fooxar"
+ *     addAll(otherWords)
+ * }.toRegex()
+ * ```
+ */
+public fun buildRegexpTrie(block: RegexpTrie.() -> Unit): RegexpTrie = RegexpTrie().apply(block)
 
 private fun String.hasSurrogatePairAt(index: Int): Boolean =
     this[index].isHighSurrogate() && index + 1 < length && this[index + 1].isLowSurrogate()

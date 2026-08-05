@@ -63,6 +63,16 @@ class RegexpTrieTest {
     }
 
     @Test
+    fun dslBuilder() {
+        val trie = buildRegexpTrie {
+            +"foobar"
+            +"fooxar"
+            addAll(listOf("foozap", "fooza"))
+        }
+        assertEquals("(?:foo(?:bar|xar|zap?))", trie.toRegexString())
+    }
+
+    @Test
     fun fluentChaining() {
         val trie = RegexpTrie()
             .add("foo")

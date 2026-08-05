@@ -47,8 +47,15 @@ import dev.hsbrysk.regexptrie.RegexpTrie
 val regex = RegexpTrie.union("foobar", "fooxar", "foozap", "fooza")
 regex.containsMatchIn("I said foozap!")  // true
 
+// DSL style
+val trie = buildRegexpTrie {
+    +"foobar"
+    +"fooxar"
+    addAll(listOf("foozap", "fooza"))
+}
+
 // Builder style
-val trie = RegexpTrie()
+val trie2 = RegexpTrie()
     .add("foobar")
     .addAll(listOf("fooxar", "foozap", "fooza"))
 
