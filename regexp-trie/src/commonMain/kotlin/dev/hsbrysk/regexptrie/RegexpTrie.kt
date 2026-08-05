@@ -21,6 +21,7 @@ package dev.hsbrysk.regexptrie
  */
 public class RegexpTrie {
     private val root = TrieNode()
+    private var wordCount = 0
 
     /**
      * Adds [word] to the trie. Adding the same word twice is a no-op.
@@ -33,7 +34,10 @@ public class RegexpTrie {
             node = node.children.getOrPut(word.substring(index, end)) { TrieNode() }
             index = end
         }
-        node.isTerminal = true
+        if (!node.isTerminal) {
+            node.isTerminal = true
+            wordCount++
+        }
         return this
     }
 
@@ -76,8 +80,13 @@ public class RegexpTrie {
      * practice the common ones, [RegexOption.IGNORE_CASE] and [RegexOption.MULTILINE]. JVM-only
      * options such as `COMMENTS` or `LITERAL` change pattern parsing and break the generated
      * pattern.
+     *
+     * Case folding details under [RegexOption.IGNORE_CASE] (e.g. Greek final sigma) follow the
+     * platform's Regex engine and may differ slightly between platforms.
      */
     public fun toRegex(options: Set<RegexOption> = emptySet()): Regex = Regex(toRegexString(), options)
+
+    override fun toString(): String = "RegexpTrie(wordCount=$wordCount)"
 
     /**
      * Returns the pattern matching every word stored under the given node, or `null` when it is
@@ -166,9 +175,13 @@ public class RegexpTrie {
         public fun of(words: Iterable<String>): RegexpTrie = RegexpTrie().addAll(words)
 
         /**
-         * Returns a [Regex] matching exactly the given [words].
+         * Returns a [Regex] matching exactly the given [words], compiled with [options].
+         * See [toRegex] for the supported options.
          */
-        public fun union(vararg words: String): Regex = of(*words).toRegex()
+        public fun union(
+            vararg words: String,
+            options: Set<RegexOption> = emptySet(),
+        ): Regex = of(*words).toRegex(options)
 
         /**
          * Returns a [Regex] matching exactly the given [words], compiled with [options].

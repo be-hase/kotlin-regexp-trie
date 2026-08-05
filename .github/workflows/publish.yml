@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+# Never run two publishes concurrently (e.g. two tags pushed in quick succession)
+concurrency:
+  group: publish
+
 jobs:
   # Mirrors the three-runner matrix of ci.yml so a tag on an unverified commit cannot publish
   # untested artifacts.

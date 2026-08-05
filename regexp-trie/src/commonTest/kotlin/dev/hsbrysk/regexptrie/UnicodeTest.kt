@@ -10,13 +10,12 @@ class UnicodeTest {
     // *literal* into the emitted .js file and replaces it with `?`, which would silently turn
     // these tests into something else entirely.
     private val loneHighSurrogate = Char(0xD83D).toString()
+    private val loneLowSurrogate = Char(0xDE00).toString()
 
     @Test
     fun bmpCharactersUseCharacterClass() {
         assertEquals("(?:あ[いう])", RegexpTrie.of("あい", "あう").toRegexString())
     }
-
-    private val loneLowSurrogate = Char(0xDE00).toString()
 
     @Test
     fun surrogatePairsAreNeverPutInCharacterClass() {
@@ -75,6 +74,23 @@ class UnicodeTest {
         assertTrue(regex.matches(loneHighSurrogate))
         assertTrue(regex.matches(loneLowSurrogate))
         assertFalse(regex.matches("😀"))
+    }
+
+    @Test
+    fun combiningCharactersAndZwjSequencesMatchPerCodePoint() {
+        // Grapheme clusters are handled per code point — exactly like a naive alternation would;
+        // this pins that no grapheme-boundary handling sneaks in.
+        val family = "\uD83D\uDC68\u200D\uD83D\uDC69" // man + ZWJ + woman (family ZWJ sequence)
+        val umbrella = "\u2602\uFE0F" // umbrella + variation selector-16
+        val accented = "e\u0301" // e + combining acute accent
+
+        val regex = RegexpTrie.of(family, umbrella, accented).toRegex()
+        assertTrue(regex.matches(family))
+        assertTrue(regex.matches(umbrella))
+        assertTrue(regex.matches(accented))
+        assertFalse(regex.matches("👨")) // prefix of the ZWJ sequence is not a member
+        assertFalse(regex.matches("☂"))
+        assertFalse(regex.matches("e"))
     }
 
     @Test
