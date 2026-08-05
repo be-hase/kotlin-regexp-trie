@@ -32,7 +32,10 @@ class RegexpTrieBenchmark {
         // Vocabulary is larger than the keyword list so the text contains non-keywords too.
         val vocabulary = generateWords(wordCount * 2, random)
         words = vocabulary.shuffled(random).take(wordCount)
-        naiveRegex = Regex(words.joinToString("|", "(?:", ")"))
+        // Longest-first so the naive alternation also prefers the longest keyword, like the trie
+        // pattern's greedy quantifiers do; otherwise the two would match different ranges when
+        // one keyword is a prefix of another.
+        naiveRegex = Regex(words.sortedByDescending { it.length }.joinToString("|", "(?:", ")"))
         trieRegex = RegexpTrie.of(words).toRegex()
         text = List(TEXT_TOKENS) { vocabulary.random(random) }.joinToString(" ")
     }

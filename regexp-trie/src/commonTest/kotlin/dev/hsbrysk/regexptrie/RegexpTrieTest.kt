@@ -2,6 +2,8 @@ package dev.hsbrysk.regexptrie
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class RegexpTrieTest {
     @Test
@@ -94,5 +96,25 @@ class RegexpTrieTest {
     @Test
     fun emptyStringMakesWholePatternOptional() {
         assertEquals("(?:(?:foo)?)", RegexpTrie.of("foo", "").toRegexString())
+    }
+
+    @Test
+    fun emptyStringPatternsCompileAndMatch() {
+        val emptyOnly = RegexpTrie.of("").toRegex()
+        assertTrue(emptyOnly.matches(""))
+        assertFalse(emptyOnly.matches("a"))
+
+        val optional = RegexpTrie.of("foo", "").toRegex()
+        assertTrue(optional.matches(""))
+        assertTrue(optional.matches("foo"))
+        assertFalse(optional.matches("f"))
+    }
+
+    @Test
+    fun veryLongWordDoesNotOverflowTheStack() {
+        val word = "a".repeat(10_000)
+        val trie = RegexpTrie.of(word, word + "b")
+        assertEquals("(?:${word}b?)", trie.toRegexString())
+        assertTrue(trie.toRegex().matches(word))
     }
 }

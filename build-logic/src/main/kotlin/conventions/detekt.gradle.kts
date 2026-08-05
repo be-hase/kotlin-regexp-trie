@@ -15,7 +15,8 @@ detekt {
 
 tasks.withType<io.gitlab.arturbosch.detekt.Detekt> {
     exclude {
-        it.file.path.contains("${layout.buildDirectory.get()}/generated/")
+        // invariantSeparatorsPath so the exclusion also works on Windows.
+        it.file.invariantSeparatorsPath.contains("/build/generated/")
     }
     reports {
         sarif.required.set(true)

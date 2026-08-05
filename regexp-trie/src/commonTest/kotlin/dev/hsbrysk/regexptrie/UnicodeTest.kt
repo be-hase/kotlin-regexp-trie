@@ -16,10 +16,12 @@ class UnicodeTest {
         assertEquals("(?:あ[いう])", RegexpTrie.of("あい", "あう").toRegexString())
     }
 
+    private val loneLowSurrogate = Char(0xDE00).toString()
+
     @Test
     fun surrogatePairsAreNeverPutInCharacterClass() {
-        // Putting surrogate halves into `[...]` would break matching on the JVM, which matches
-        // character classes per code point.
+        // Unicode-aware engines (the JVM, JS with the `u` flag) match character classes per code
+        // point, so surrogate halves inside `[...]` would not match the original pair.
         val trie = RegexpTrie.of("😀", "😁")
         assertEquals("(?:😀|😁)", trie.toRegexString())
 
@@ -45,7 +47,9 @@ class UnicodeTest {
 
     @Test
     fun optionalSurrogatePairIsGrouped() {
-        // `😀?` would quantify only the low surrogate on JS, so the pair must be grouped.
+        // On engines without Unicode mode, `😀?` would quantify only the low surrogate. Kotlin's
+        // own regexes are Unicode-aware everywhere (Kotlin/JS compiles with the `u` flag), but
+        // grouping keeps the generated pattern portable to any engine.
         val trie = RegexpTrie.of("a", "a😀")
         assertEquals("(?:a(?:😀)?)", trie.toRegexString())
 
@@ -58,5 +62,29 @@ class UnicodeTest {
     @Test
     fun isolatedSurrogateDoesNotCrash() {
         assertEquals("(?:$loneHighSurrogate)", RegexpTrie.of(loneHighSurrogate).toRegexString())
+    }
+
+    @Test
+    fun loneSurrogatesAreNeverMergedIntoCharacterClass() {
+        // Sorted next to each other inside `[...]`, a lone high + low surrogate would combine
+        // into a single code point (a class containing only 😀), matching neither added word.
+        val trie = RegexpTrie.of(loneHighSurrogate, loneLowSurrogate)
+        assertEquals("(?:$loneHighSurrogate|$loneLowSurrogate)", trie.toRegexString())
+
+        val regex = trie.toRegex()
+        assertTrue(regex.matches(loneHighSurrogate))
+        assertTrue(regex.matches(loneLowSurrogate))
+        assertFalse(regex.matches("😀"))
+    }
+
+    @Test
+    fun loneSurrogatesWithSharedPrefixAreNeverMergedIntoCharacterClass() {
+        val trie = RegexpTrie.of("x$loneHighSurrogate", "x$loneLowSurrogate")
+        assertEquals("(?:x(?:$loneHighSurrogate|$loneLowSurrogate))", trie.toRegexString())
+
+        val regex = trie.toRegex()
+        assertTrue(regex.matches("x$loneHighSurrogate"))
+        assertTrue(regex.matches("x$loneLowSurrogate"))
+        assertFalse(regex.matches("x😀"))
     }
 }

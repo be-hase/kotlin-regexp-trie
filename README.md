@@ -74,7 +74,8 @@ val anchored = Regex("^" + trie.toRegexString() + "$")
 - **Safe to embed** — the pattern is always wrapped in a non-capturing group and contains no
   capturing groups.
 - **Empty trie** — produces `(?!)`, a pattern that matches nothing. So
-  `RegexpTrie.union(emptyList())` is a Regex that never matches.
+  `RegexpTrie.union(emptyList())` is a Regex that never matches. (This is the one pattern you
+  should not append a quantifier to when embedding: `(?!)?` matches the empty string.)
 - **Empty string** — adding `""` makes the whole pattern optional, e.g.
   `RegexpTrie.of("foo", "")` produces `(?:(?:foo)?)`.
 - **Portable escaping** — each regex meta character is escaped individually (no platform-specific
@@ -86,8 +87,8 @@ val anchored = Regex("^" + trie.toRegexString() + "$")
 
 ## Benchmark
 
-Scanning text for a 1,000-word keyword list is **~27× faster on the JVM, ~54× on Kotlin/Native
-and ~93× on Wasm** than a naive `word1|word2|...` alternation (on JS the gap is smaller because
+Scanning text for a 1,000-word keyword list is **~26× faster on the JVM, ~41× on Kotlin/Native
+and ~86× on Wasm** than a naive `word1|word2|...` alternation (on JS the gap is marginal because
 V8 already optimizes alternations aggressively). See [benchmark/RESULTS.md](benchmark/RESULTS.md)
 for full results and methodology.
 

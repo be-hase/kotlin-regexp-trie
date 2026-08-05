@@ -9,10 +9,19 @@ permissions:
   contents: read
 
 jobs:
-  # A macOS runner is required: only a macOS host can build (and therefore publish) the Apple
-  # targets, while it can cross-compile every other target.
+  # Mirrors the three-runner matrix of ci.yml so a tag on an unverified commit cannot publish
+  # untested artifacts.
   verify:
-    runs-on: macos-latest
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            tasks: check detekt
+          - os: macos-latest
+            tasks: macosArm64Test iosSimulatorArm64Test tvosSimulatorArm64Test watchosSimulatorArm64Test
+          - os: windows-latest
+            tasks: mingwX64Test jvmTest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - name: Checkout
@@ -25,7 +34,7 @@ jobs:
       - name: Set up gradle
         uses: gradle/actions/setup-gradle@3f131e8634966bd73d06cc69884922b02e6faf92 # v6.2.0
       - name: Check
-        run: ./gradlew check detekt --no-build-cache
+        run: ./gradlew ${{ matrix.tasks }} --no-build-cache
 
   publish-maven-central:
     needs: verify

@@ -71,26 +71,36 @@ public class RegexpTrie {
 
     /**
      * Compiles [toRegexString] into a [Regex] with the given [options].
+     *
+     * Only options that do not change how the pattern itself is parsed are supported — in
+     * practice the common ones, [RegexOption.IGNORE_CASE] and [RegexOption.MULTILINE]. JVM-only
+     * options such as `COMMENTS` or `LITERAL` change pattern parsing and break the generated
+     * pattern.
      */
     public fun toRegex(options: Set<RegexOption> = emptySet()): Regex = Regex(toRegexString(), options)
 
     /**
-     * Returns the pattern matching every word stored under [node], or `null` when [node] is a leaf
-     * (i.e. it only matches the empty suffix).
+     * Returns the pattern matching every word stored under the given node, or `null` when it is
+     * a leaf (i.e. it only matches the empty suffix). [DeepRecursiveFunction] keeps the recursion
+     * depth (proportional to the longest word) off the call stack.
      */
-    private fun buildPattern(node: TrieNode): String? {
+    private val buildPattern = DeepRecursiveFunction<TrieNode, String?> { node ->
         if (node.children.isEmpty()) {
-            return null
+            return@DeepRecursiveFunction null
         }
 
         val alternatives = mutableListOf<String>()
-        // Single BMP characters leading to a leaf; they can be merged into one character class.
-        // Surrogate pair edges are excluded: half of a pair inside `[...]` would no longer match
-        // the original code point (JVM matches classes per code point, JS per UTF-16 unit).
+        // Single non-surrogate characters leading to a leaf; they can be merged into one
+        // character class. Surrogates are excluded for two reasons: a lone high and a lone low
+        // surrogate sorted next to each other inside `[...]` would combine into a single code
+        // point (a class built from the lone surrogates 0xD83D and 0xDE00 becomes a class
+        // containing only 😀), and Unicode-aware engines (the JVM, JS with the `u` flag) match
+        // character classes per code point, so half of a surrogate pair inside a class would not
+        // match the original pair.
         val charClassChars = mutableListOf<Char>()
         for ((edge, child) in node.children.entries.sortedBy { it.key }) {
-            val sub = buildPattern(child)
-            if (sub == null && edge.length == 1) {
+            val sub = callRecursive(child)
+            if (sub == null && edge.length == 1 && !edge[0].isSurrogate()) {
                 charClassChars.add(edge[0])
             } else {
                 alternatives.add(escapeLiteral(edge) + (sub ?: ""))
@@ -98,7 +108,7 @@ public class RegexpTrie {
         }
 
         val (combined, isAtom) = combine(alternatives, charClassChars)
-        return when {
+        when {
             !node.isTerminal -> combined
             // A quantifier can be appended directly only to a single atom (a possibly escaped
             // character, a character class or a group); anything else must be grouped first.
@@ -162,6 +172,7 @@ public class RegexpTrie {
 
         /**
          * Returns a [Regex] matching exactly the given [words], compiled with [options].
+         * See [toRegex] for the supported options.
          */
         public fun union(
             words: Iterable<String>,

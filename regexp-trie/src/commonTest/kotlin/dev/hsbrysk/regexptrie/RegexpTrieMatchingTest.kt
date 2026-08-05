@@ -1,6 +1,7 @@
 package dev.hsbrysk.regexptrie
 
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -41,7 +42,7 @@ class RegexpTrieMatchingTest {
     fun findAll() {
         val regex = RegexpTrie.union("foobar", "fooxar", "foozap", "fooza")
         val found = regex.findAll("foobar fooza foozap").map { it.value }.toList()
-        assertTrue(found == listOf("foobar", "fooza", "foozap"))
+        assertEquals(listOf("foobar", "fooza", "foozap"), found)
     }
 
     @Test
