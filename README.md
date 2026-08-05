@@ -107,11 +107,23 @@ All Kotlin targets. The implementation is pure common code with zero dependencie
 
 ## Credits
 
-This library follows a long line of Regexp::Trie ports:
+This library follows a long line of Regexp::Trie ports and trie-based regex generators:
 
-- [Regexp::Trie](https://metacpan.org/pod/Regexp::Trie) (Perl) by Dan Kogai
+- [Regexp::Trie](https://metacpan.org/pod/Regexp::Trie) (Perl) by Dan Kogai — the original this
+  library is ported from; see also the more feature-rich
+  [Regexp::Assemble](https://metacpan.org/pod/Regexp::Assemble)
+- [regexp-opt](https://www.gnu.org/software/emacs/manual/html_node/elisp/Regexp-Functions.html)
+  (Emacs Lisp) — the same idea, built into Emacs since the 1990s for Font Lock keywords
 - [regexp_trie](https://github.com/gfx/ruby-regexp_trie) (Ruby) by gfx
 - [regexp-trie](https://github.com/tokuhirom/regexp-trie) (Java) by tokuhirom
+- [php-regexp-trie](https://github.com/sters/php-regexp-trie) (PHP) by sters
+- [regex-trie](https://github.com/alexeld/regex-trie) (JavaScript) by alexeld
+- [regexgen](https://github.com/devongovett/regexgen) (JavaScript) by Devon Govett — goes further
+  with DFA minimization and character class ranges
+- [trieregex](https://github.com/ermanh/trieregex) /
+  [triegex](https://github.com/ZhukovAlexander/triegex) /
+  [trrex](https://pypi.org/project/trrex/) (Python)
+- [frak](https://github.com/noprompt/frak) (Clojure)
 
 ## License
 
