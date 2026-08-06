@@ -4,7 +4,7 @@ This file provides guidance to coding agents (Claude Code, Codex, etc.) when wor
 
 ## Overview
 
-kotlin-regexp-trie is a Kotlin Multiplatform port of Perl's Regexp::Trie. It builds a trie from a set of words and generates an optimized regular expression pattern such as `(?:foo(?:bar|xar|zap?))`, avoiding the heavy backtracking of a naive `foo|bar|...` alternation. The implementation is pure common code with zero dependencies and supports every Kotlin target (JVM, JS, Wasm, all Native tiers).
+kotlin-regexp-trie is a Kotlin Multiplatform port of Perl's Regexp::Trie. It builds a trie from a set of words and generates an optimized regular expression pattern such as `(?:foo(?:bar|xar|zap?))`, avoiding the heavy backtracking of a naive `foo|bar|...` alternation. The implementation is pure common code with zero dependencies and supports every Kotlin target (JVM, JS, Wasm, all Native tiers). Sister library: [kotlin-aho-corasick](https://github.com/be-hase/kotlin-aho-corasick) (same word-list use case, but an Aho-Corasick automaton instead of a `Regex`).
 
 ## Commands
 

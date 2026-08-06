@@ -17,6 +17,12 @@ Matching a large keyword list with a naive alternation forces the regex engine t
 alternative from the same position. The trie-generated pattern shares common prefixes, which makes
 matching dramatically faster for large word lists.
 
+Don't need a `Regex` — just the matches? For huge dictionaries, all (possibly overlapping)
+occurrences, or cheap "contains any?" screening, use the sister library
+[kotlin-aho-corasick](https://github.com/be-hase/kotlin-aho-corasick): an Aho-Corasick automaton
+whose scan cost is independent of the dictionary size. Use this library when you want a real
+`Regex` to combine with boundaries, flags or a larger pattern.
+
 ## Installation
 
 ```kotlin
