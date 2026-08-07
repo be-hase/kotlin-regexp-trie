@@ -56,6 +56,41 @@ measured. The naive alternation is built longest-first so both regexes prefer th
 - Building the pattern costs well under 2 ms even for 1,000 words on every platform, so it
   amortizes immediately; still, build once and reuse the `Regex`.
 
+## Linux x64 (GitHub Actions ubuntu-latest)
+
+`linuxX64` cannot run on the Apple Silicon development machine, so it is measured on a GitHub
+Actions runner via the manual `benchmark.yml` workflow (jvm/js/wasmJs are re-run on the same
+runner for a self-consistent set). Absolute times are **not comparable** to the Apple M4 tables
+above — shared runners are slower and noisier — but the within-run ratios are the point and they
+confirm the same picture. Raw JSON: [`results/2026-08-07-linux-ci/`](results/2026-08-07-linux-ci/).
+
+Environment: AMD EPYC 7763 (4 vCPU), 16 GB RAM, ubuntu-latest (ubuntu24 image 20260720.247.2),
+2026-08-07; otherwise identical config.
+
+### findAll: naive alternation vs RegexpTrie (ms/op)
+
+| Target | wordCount | naive alternation | RegexpTrie | speedup |
+|---|---:|---:|---:|---:|
+| jvm | 100 | 1.903 ± 0.012 | 0.482 ± 0.023 | **3.9×** |
+| jvm | 1000 | 19.245 ± 0.111 | 0.845 ± 0.021 | **23×** |
+| js (Node) | 100 | 0.094 ± 0.006 | 0.053 ± 0.001 | **1.8×** |
+| js (Node) | 1000 | 0.113 ± 0.033 | 0.089 ± 0.000 | **1.3×** |
+| wasmJs (Node) | 100 | 13.655 ± 0.009 | 1.110 ± 0.002 | **12×** |
+| wasmJs (Node) | 1000 | 132.205 ± 4.250 | 1.908 ± 0.024 | **69×** |
+| linuxX64 | 100 | 11.861 ± 0.028 | 1.324 ± 0.012 | **9.0×** |
+| linuxX64 | 1000 | 112.981 ± 0.171 | 2.261 ± 0.007 | **50×** |
+
+### Pattern build cost (ms/op)
+
+| Target | wordCount = 100 | wordCount = 1000 |
+|---|---:|---:|
+| jvm | 0.076 ± 0.001 | 0.782 ± 0.008 |
+| js (Node) | 0.369 ± 0.033 | 4.188 ± 0.409 |
+| wasmJs (Node) | 0.228 ± 0.001 | 2.136 ± 0.015 |
+| linuxX64 | 0.290 ± 0.011 | 4.663 ± 0.099 |
+
+Linux/Native behaves like macOS/Native: **~50× at 1,000 words** for the trie-optimized pattern.
+
 ## Reproducing
 
 ```bash
@@ -67,3 +102,7 @@ measured. The naive alternation is built longest-first so both regexes prefer th
 ```
 
 JSON reports are written to `benchmark/build/reports/benchmarks/main/<timestamp>/`.
+
+The Linux x64 numbers come from the manual `benchmark.yml` workflow
+(`gh workflow run benchmark.yml`), which uploads the JSON reports plus runner info as an
+artifact.
