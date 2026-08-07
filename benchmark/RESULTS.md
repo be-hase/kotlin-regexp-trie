@@ -140,10 +140,6 @@ for a self-consistent set). Absolute times are **not comparable** to the Apple M
 shared runners are slower and noisier — but the within-run ratios are the point.
 Raw JSON: [`results/2026-08-07-linux-ci/`](results/2026-08-07-linux-ci/).
 
-> **Note:** these numbers predate the U+00FF range cutoff and the `kanaIds` vocabulary (they
-> were measured when ASCII runs still became ranges). Re-run `gh workflow run benchmark.yml` to
-> refresh.
-
 Environment: AMD EPYC 7763 (4 vCPU), 16 GB RAM, ubuntu-latest (ubuntu24 image 20260720.247.2),
 2026-08-07; otherwise identical config.
 
@@ -153,30 +149,58 @@ syllable vocabulary:
 
 | Target | wordCount | naive alternation | RegexpTrie | speedup |
 |---|---:|---:|---:|---:|
-| jvm | 100 | 1.978 ± 0.011 | 0.427 ± 0.003 | **4.6×** |
-| jvm | 1000 | 19.254 ± 0.508 | 0.853 ± 0.039 | **22.6×** |
-| js (Node) | 100 | 0.058 ± 0.000 | 0.054 ± 0.000 | **1.1×** |
-| js (Node) | 1000 | 0.088 ± 0.001 | 0.093 ± 0.001 | **0.9×** |
-| wasmJs (Node) | 100 | 13.287 ± 0.009 | 1.051 ± 0.006 | **12.6×** |
-| wasmJs (Node) | 1000 | 141.389 ± 0.926 | 1.818 ± 0.003 | **77.8×** |
-| linuxX64 | 100 | 9.167 ± 0.051 | 1.249 ± 0.005 | **7.3×** |
-| linuxX64 | 1000 | 85.171 ± 0.052 | 2.146 ± 0.004 | **39.7×** |
+| jvm | 100 | 1.979 ± 0.012 | 0.431 ± 0.015 | **4.6×** |
+| jvm | 1000 | 19.623 ± 0.181 | 0.870 ± 0.016 | **22.6×** |
+| js (Node) | 100 | 0.067 ± 0.002 | 0.069 ± 0.002 | **1.0×** |
+| js (Node) | 1000 | 0.099 ± 0.000 | 0.101 ± 0.001 | **1.0×** |
+| wasmJs (Node) | 100 | 13.363 ± 0.062 | 1.041 ± 0.001 | **12.8×** |
+| wasmJs (Node) | 1000 | 137.953 ± 5.805 | 1.780 ± 0.004 | **77.5×** |
+| linuxX64 | 100 | 8.915 ± 0.013 | 1.255 ± 0.006 | **7.1×** |
+| linuxX64 | 1000 | 85.076 ± 0.119 | 2.170 ± 0.009 | **39.2×** |
 
-ids vocabulary (measured with pre-cutoff ranged `[0-9]` classes):
+ids vocabulary:
 
 | Target | wordCount | naive alternation | RegexpTrie | speedup |
 |---|---:|---:|---:|---:|
-| jvm | 100 | 1.914 ± 0.047 | 0.137 ± 0.003 | **13.9×** |
-| jvm | 1000 | 20.191 ± 0.085 | 0.543 ± 0.004 | **37.2×** |
-| js (Node) | 100 | 0.038 ± 0.000 | 0.036 ± 0.000 | **1.1×** |
-| js (Node) | 1000 | 0.053 ± 0.000 | 0.052 ± 0.000 | **1.0×** |
-| wasmJs (Node) | 100 | 14.551 ± 0.038 | 0.457 ± 0.005 | **31.9×** |
-| wasmJs (Node) | 1000 | 139.684 ± 0.289 | 2.119 ± 0.004 | **65.9×** |
-| linuxX64 | 100 | 9.293 ± 0.010 | 0.350 ± 0.001 | **26.6×** |
-| linuxX64 | 1000 | 96.378 ± 0.131 | 1.910 ± 0.017 | **50.5×** |
+| jvm | 100 | 1.899 ± 0.014 | 0.135 ± 0.003 | **14.1×** |
+| jvm | 1000 | 20.380 ± 0.150 | 0.436 ± 0.002 | **46.7×** |
+| js (Node) | 100 | 0.042 ± 0.000 | 0.043 ± 0.000 | **1.0×** |
+| js (Node) | 1000 | 0.059 ± 0.000 | 0.064 ± 0.000 | **0.9×** |
+| wasmJs (Node) | 100 | 14.577 ± 0.145 | 0.442 ± 0.001 | **33.0×** |
+| wasmJs (Node) | 1000 | 152.763 ± 0.110 | 2.131 ± 0.014 | **71.7×** |
+| linuxX64 | 100 | 9.337 ± 0.079 | 0.349 ± 0.001 | **26.7×** |
+| linuxX64 | 1000 | 95.975 ± 0.084 | 1.841 ± 0.002 | **52.1×** |
 
-Linux/Native behaves like macOS/Native: **~40× at 1,000 syllable words, ~50× on ids**, and
-ranged vs flat classes were identical there (1.910 vs 1.910 ms/op).
+kanaIds vocabulary:
+
+| Target | wordCount | naive alternation | RegexpTrie | speedup |
+|---|---:|---:|---:|---:|
+| jvm | 100 | 1.994 ± 0.028 | 0.126 ± 0.002 | **15.8×** |
+| jvm | 1000 | 22.595 ± 0.226 | 0.409 ± 0.002 | **55.2×** |
+| js (Node) | 100 | 0.044 ± 0.000 | 0.055 ± 0.000 | **0.8×** |
+| js (Node) | 1000 | 0.053 ± 0.000 | 0.052 ± 0.000 | **1.0×** |
+| wasmJs (Node) | 100 | 13.406 ± 0.027 | 0.391 ± 0.000 | **34.3×** |
+| wasmJs (Node) | 1000 | 138.596 ± 0.180 | 1.895 ± 0.005 | **73.1×** |
+| linuxX64 | 100 | 8.267 ± 0.014 | 0.313 ± 0.001 | **26.4×** |
+| linuxX64 | 1000 | 86.334 ± 0.127 | 1.628 ± 0.009 | **53.0×** |
+
+### Range compression: ranged vs flat character classes (ms/op, kanaIds vocabulary)
+
+| Target | wordCount | ranged | flat |
+|---|---:|---:|---:|
+| jvm | 100 | 0.126 ± 0.002 | 0.175 ± 0.001 |
+| jvm | 1000 | 0.409 ± 0.002 | 0.476 ± 0.005 |
+| js (Node) | 100 | 0.055 ± 0.000 | 0.045 ± 0.000 |
+| js (Node) | 1000 | 0.052 ± 0.000 | 0.058 ± 0.000 |
+| wasmJs (Node) | 100 | 0.391 ± 0.000 | 0.402 ± 0.004 |
+| wasmJs (Node) | 1000 | 1.895 ± 0.005 | 1.883 ± 0.001 |
+| linuxX64 | 100 | 0.313 ± 0.001 | 0.313 ± 0.001 |
+| linuxX64 | 1000 | 1.628 ± 0.009 | 1.676 ± 0.010 |
+
+The same picture as on Apple M4: on the JVM the kana ranges are **~14–28% faster** than flat
+enumeration, on Native/Wasm the two are within ~1–3%, and on JS the differences flip direction
+at the sub-0.1 ms scale (noise). The ids trie also confirms the ASCII side of the cutoff:
+0.436 ms/op with flat classes vs 0.543 under the previous ranged revision (~20% recovered).
 
 ## Reproducing
 
