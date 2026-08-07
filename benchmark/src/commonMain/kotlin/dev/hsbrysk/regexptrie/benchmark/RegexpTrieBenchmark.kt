@@ -11,8 +11,8 @@ import kotlin.random.Random
 /**
  * Compares scanning a text for a keyword list with a naive `word1|word2|...` alternation vs the
  * trie-optimized pattern produced by [RegexpTrie]. A third variant recompiles the trie pattern
- * with every character-class range expanded back to its flat form (`[a-c]` → `[abc]`), isolating
- * what range compression itself buys on each engine.
+ * with every character-class range expanded back to its flat form (`[ぁ-ぃ]` → `[ぁあぃ]`),
+ * isolating what range compression itself buys on each engine.
  *
  * The setup is fully deterministic (fixed seed): a vocabulary of [wordCount] words drawn from a
  * generator selected by [vocabulary], and a text of [TEXT_TOKENS] vocabulary words to scan.
@@ -20,17 +20,19 @@ import kotlin.random.Random
  * - `syllable` — syllable-based words, which naturally share prefixes like real dictionaries do.
  *   Trailing sibling branches are small (`[bc]`-sized classes), so character-class ranges rarely
  *   fire.
- * - `ids` — blocks of sequential ids (`user123`..`user172`), the workload where ranges shine:
- *   character classes come from sibling leaf branches, and only near-saturated last-character
- *   sets like these produce runs of consecutive code points (random words, even over a dense
- *   alphabet, almost never do).
+ * - `ids` — blocks of sequential ids (`user123`..`user172`). Classes saturate (`[0123456789]`),
+ *   but they are ASCII, so range compression intentionally leaves them flat (below U+0100 an
+ *   enumerated class compiles to java.util.regex's bitmap, which beats a range).
+ * - `kanaIds` — the same sequential blocks with the number written in "kana digits" (contiguous
+ *   code points above U+00FF), the region where ranges do fire; this is the vocabulary that
+ *   exercises the ranged-vs-flat comparison.
  */
 @State(Scope.Benchmark)
 class RegexpTrieBenchmark {
     @Param("100", "1000")
     var wordCount = 0
 
-    @Param("syllable", "ids")
+    @Param("syllable", "ids", "kanaIds")
     var vocabulary = ""
 
     private lateinit var words: List<String>
@@ -44,8 +46,9 @@ class RegexpTrieBenchmark {
         val random = Random(SEED)
         // Vocabulary is larger than the keyword list so the text contains non-keywords too.
         val pool = generateWords(wordCount * 2, random)
-        // For ids, keep the sequential blocks intact; random sampling would punch holes in them.
-        words = if (vocabulary == "ids") pool.take(wordCount) else pool.shuffled(random).take(wordCount)
+        // For the id vocabularies, keep the sequential blocks intact; random sampling would
+        // punch holes in them.
+        words = if (vocabulary == "syllable") pool.shuffled(random).take(wordCount) else pool.take(wordCount)
         // Longest-first so the naive alternation also prefers the longest keyword, like the trie
         // pattern's greedy quantifiers do; otherwise the two would match different ranges when
         // one keyword is a prefix of another.
@@ -87,14 +90,30 @@ class RegexpTrieBenchmark {
                         if (result.size < count) result.add(prefix + (start + offset))
                     }
                 }
+                "kanaIds" -> {
+                    // Same shape as ids, but the number is written in base-50 "kana digits"
+                    // (contiguous code points from U+3041), where range compression fires.
+                    val prefix = (1..random.nextInt(3, 6)).joinToString("") { ('a'..'z').random(random).toString() }
+                    val start = random.nextInt(100, 950)
+                    repeat(ID_BLOCK_SIZE) { offset ->
+                        if (result.size < count) result.add(prefix + toKanaDigits(start + offset))
+                    }
+                }
                 else -> error("unknown vocabulary: $vocabulary")
             }
         }
         return result.toList()
     }
 
+    /** Two base-50 "kana digits" over the contiguous hiragana block starting at U+3041. */
+    private fun toKanaDigits(value: Int): String {
+        val high = Char(KANA_DIGIT_BASE.code + (value / 50) % 50)
+        val low = Char(KANA_DIGIT_BASE.code + value % 50)
+        return "$high$low"
+    }
+
     /**
-     * Expands every character-class range (`[a-c]` → `[abc]`) back to its flat form — exactly
+     * Expands every character-class range (`[ぁ-ぃ]` → `[ぁあぃ]`) back to its flat form — exactly
      * what `RegexpTrie` generated before range compression — so the two patterns can be compared
      * head-to-head. In the generated pattern the only unescaped `-` inside a class is a range
      * hyphen, so the parse below is exact.
@@ -159,6 +178,7 @@ class RegexpTrieBenchmark {
         private const val SEED = 42
         private const val TEXT_TOKENS = 1_000
         private const val ID_BLOCK_SIZE = 50
+        private const val KANA_DIGIT_BASE = 'ぁ' // U+3041
         private const val CLASS_META_CHARS = "\\]^-["
 
         private val SYLLABLES = listOf(

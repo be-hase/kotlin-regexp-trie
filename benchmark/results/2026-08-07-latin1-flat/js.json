@@ -1,0 +1,1154 @@
+[
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.buildPattern",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "syllable",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.1389022956012068,
+       "scoreError": 0.011682810619395492,
+       "scoreConfidence" : [
+          0.1272194849818113,
+          0.15058510622060228
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.12114744760062855,
+          "25.00" : 0.12520752664780463,
+          "50.00" : 0.14232056889478767,
+          "75.00" : 0.15088792790781855,
+          "90.00" : 0.15221495945945945,
+          "99.00" : 0.15221495945945945,
+          "99.90" : 0.15221495945945945,
+          "99.99" : 0.15221495945945945,
+          "100.00" : 0.15221495945945945
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.12114744760062855,
+             0.12926760569498072,
+             0.14232056889478767,
+             0.14956089635617764,
+             0.15221495945945945
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.buildPattern",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "ids",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.04416470508842828,
+       "scoreError": 0.00028905407447360037,
+       "scoreConfidence" : [
+          0.04387565101395468,
+          0.044453759162901875
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.043888177334550034,
+          "25.00" : 0.043913082627210706,
+          "50.00" : 0.04400661765089297,
+          "75.00" : 0.044495371268413506,
+          "90.00" : 0.04467348164081171,
+          "99.00" : 0.04467348164081171,
+          "99.90" : 0.04467348164081171,
+          "99.99" : 0.04467348164081171,
+          "100.00" : 0.04467348164081171
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.044317260896015294,
+             0.04393798791987138,
+             0.04400661765089297,
+             0.04467348164081171,
+             0.043888177334550034
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.buildPattern",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "kanaIds",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.04264397498102249,
+       "scoreError": 0.0007402111573023521,
+       "scoreConfidence" : [
+          0.04190376382372014,
+          0.043384186138324836
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.041655487832949686,
+          "25.00" : 0.04188524908823618,
+          "50.00" : 0.04248940359306455,
+          "75.00" : 0.04347998656778775,
+          "90.00" : 0.04377485026112387,
+          "99.00" : 0.04377485026112387,
+          "99.90" : 0.04377485026112387,
+          "99.99" : 0.04377485026112387,
+          "100.00" : 0.04377485026112387
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.042115010343522684,
+             0.04377485026112387,
+             0.043185122874451635,
+             0.04248940359306455,
+             0.041655487832949686
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.buildPattern",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "syllable",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 1.5568649721712537,
+       "scoreError": 0.014172094513978288,
+       "scoreConfidence" : [
+          1.5426928776572755,
+          1.571037066685232
+       ],
+       "scorePercentiles" : {
+          "0.00" : 1.537068871559633,
+          "25.00" : 1.5429381689602448,
+          "50.00" : 1.551454510703364,
+          "75.00" : 1.5734970061162077,
+          "90.00" : 1.575274337920489,
+          "99.00" : 1.575274337920489,
+          "99.90" : 1.575274337920489,
+          "99.99" : 1.575274337920489,
+          "100.00" : 1.575274337920489
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             1.5488074663608564,
+             1.537068871559633,
+             1.551454510703364,
+             1.575274337920489,
+             1.5717196743119266
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.buildPattern",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "ids",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.45827035296574764,
+       "scoreError": 0.0217950652151142,
+       "scoreConfidence" : [
+          0.43647528775063343,
+          0.48006541818086185
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.4323930659983292,
+          "25.00" : 0.4402026071428572,
+          "50.00" : 0.4493306528822055,
+          "75.00" : 0.48080794883040934,
+          "90.00" : 0.49816289014202175,
+          "99.00" : 0.49816289014202175,
+          "99.90" : 0.49816289014202175,
+          "99.99" : 0.49816289014202175,
+          "100.00" : 0.49816289014202175
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.4323930659983292,
+             0.4480121482873851,
+             0.49816289014202175,
+             0.4634530075187969,
+             0.4493306528822055
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.buildPattern",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "kanaIds",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.3875322860962567,
+       "scoreError": 0.0032162796365276304,
+       "scoreConfidence" : [
+          0.384316006459729,
+          0.3907485657327843
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.382980089763178,
+          "25.00" : 0.384278480710466,
+          "50.00" : 0.38784961459129114,
+          "75.00" : 0.3906274272345302,
+          "90.00" : 0.39286888846447676,
+          "99.00" : 0.39286888846447676,
+          "99.90" : 0.39286888846447676,
+          "99.99" : 0.39286888846447676,
+          "100.00" : 0.39286888846447676
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.382980089763178,
+             0.38784961459129114,
+             0.385576871657754,
+             0.38838596600458364,
+             0.39286888846447676
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.naiveAlternationFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "syllable",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.02942008213524689,
+       "scoreError": 0.0003184727762705956,
+       "scoreConfidence" : [
+          0.029101609358976294,
+          0.029738554911517487
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.029028624287881822,
+          "25.00" : 0.02903448823394692,
+          "50.00" : 0.029542097556688345,
+          "75.00" : 0.02974466832582614,
+          "90.00" : 0.02979467073885276,
+          "99.00" : 0.02979467073885276,
+          "99.90" : 0.02979467073885276,
+          "99.99" : 0.02979467073885276,
+          "100.00" : 0.02979467073885276
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.02979467073885276,
+             0.029542097556688345,
+             0.029028624287881822,
+             0.029040352180012025,
+             0.029694665912799515
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.naiveAlternationFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "ids",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.02286958441689425,
+       "scoreError": 0.00040638459426057535,
+       "scoreConfidence" : [
+          0.022463199822633676,
+          0.023275969011154824
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.022181079430548166,
+          "25.00" : 0.022441421855749745,
+          "50.00" : 0.02296634067570571,
+          "75.00" : 0.02324936884863303,
+          "90.00" : 0.023422216981551457,
+          "99.00" : 0.023422216981551457,
+          "99.90" : 0.023422216981551457,
+          "99.99" : 0.023422216981551457,
+          "100.00" : 0.023422216981551457
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.023422216981551457,
+             0.023076520715714602,
+             0.02296634067570571,
+             0.022701764280951324,
+             0.022181079430548166
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.naiveAlternationFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "kanaIds",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.02494640995639925,
+       "scoreError": 0.00027235828577935515,
+       "scoreConfidence" : [
+          0.024674051670619895,
+          0.025218768242178606
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.0245790294146485,
+          "25.00" : 0.024654970926878447,
+          "50.00" : 0.024894594445533873,
+          "75.00" : 0.025263756741352734,
+          "90.00" : 0.025282165703511432,
+          "99.00" : 0.025282165703511432,
+          "99.90" : 0.025282165703511432,
+          "99.99" : 0.025282165703511432,
+          "100.00" : 0.025282165703511432
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.024730912439108396,
+             0.024894594445533873,
+             0.025245347779194037,
+             0.0245790294146485,
+             0.025282165703511432
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.naiveAlternationFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "syllable",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.03816115554140127,
+       "scoreError": 0.0002770064350098563,
+       "scoreConfidence" : [
+          0.037884149106391415,
+          0.03843816197641113
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.03778719868864743,
+          "25.00" : 0.03782825104908205,
+          "50.00" : 0.03826427654552267,
+          "75.00" : 0.0384424995316598,
+          "90.00" : 0.038495026227051324,
+          "99.00" : 0.038495026227051324,
+          "99.90" : 0.038495026227051324,
+          "99.99" : 0.038495026227051324,
+          "100.00" : 0.038495026227051324
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.03778719868864743,
+             0.03826427654552267,
+             0.03838997283626827,
+             0.03786930340951667,
+             0.038495026227051324
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.naiveAlternationFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "ids",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.03428874559865962,
+       "scoreError": 0.0022464440103703333,
+       "scoreConfidence" : [
+          0.03204230158828929,
+          0.03653518960902995
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.03226558271040083,
+          "25.00" : 0.03237229615607682,
+          "50.00" : 0.03310980529063024,
+          "75.00" : 0.03679466519525712,
+          "90.00" : 0.038368746520170124,
+          "99.00" : 0.038368746520170124,
+          "99.90" : 0.038368746520170124,
+          "99.99" : 0.038368746520170124,
+          "100.00" : 0.038368746520170124
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.03310980529063024,
+             0.03226558271040083,
+             0.03247900960175281,
+             0.038368746520170124,
+             0.03522058387034411
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.naiveAlternationFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "kanaIds",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.025029064595631645,
+       "scoreError": 0.00017408842410731866,
+       "scoreConfidence" : [
+          0.024854976171524327,
+          0.025203153019738963
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.024790400974025975,
+          "25.00" : 0.024870395821035028,
+          "50.00" : 0.0249879117965368,
+          "75.00" : 0.02520830976977568,
+          "90.00" : 0.02532806146694215,
+          "99.00" : 0.02532806146694215,
+          "99.90" : 0.02532806146694215,
+          "99.99" : 0.02532806146694215,
+          "100.00" : 0.02532806146694215
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.024790400974025975,
+             0.024950390668044078,
+             0.0249879117965368,
+             0.02532806146694215,
+             0.025088558072609207
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "syllable",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.02768718281063483,
+       "scoreError": 0.0003102555277587122,
+       "scoreConfidence" : [
+          0.02737692728287612,
+          0.027997438338393542
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.02722461112316875,
+          "25.00" : 0.027363166928920237,
+          "50.00" : 0.02765717580032555,
+          "75.00" : 0.02802620219750407,
+          "90.00" : 0.02813108497015735,
+          "99.00" : 0.02813108497015735,
+          "99.90" : 0.02813108497015735,
+          "99.99" : 0.02813108497015735,
+          "100.00" : 0.02813108497015735
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.02722461112316875,
+             0.02813108497015735,
+             0.027921319424850786,
+             0.02765717580032555,
+             0.027501722734671726
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "ids",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.022264051569211248,
+       "scoreError": 0.00039656700219563377,
+       "scoreConfidence" : [
+          0.021867484567015615,
+          0.02266061857140688
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.021512233191798066,
+          "25.00" : 0.021892631989960696,
+          "50.00" : 0.022326857554355945,
+          "75.00" : 0.022604068155889456,
+          "90.00" : 0.022699647347432562,
+          "99.00" : 0.022699647347432562,
+          "99.90" : 0.022699647347432562,
+          "99.99" : 0.022699647347432562,
+          "100.00" : 0.022699647347432562
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.022699647347432562,
+             0.02250848896434635,
+             0.022273030788123326,
+             0.021512233191798066,
+             0.022326857554355945
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "kanaIds",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.02415375789521819,
+       "scoreError": 0.00016014380629676353,
+       "scoreConfidence" : [
+          0.023993614088921426,
+          0.024313901701514953
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.023998297073135656,
+          "25.00" : 0.02402139317304696,
+          "50.00" : 0.024047648231834157,
+          "75.00" : 0.024339177449081435,
+          "90.00" : 0.02443242364024259,
+          "99.00" : 0.02443242364024259,
+          "99.90" : 0.02443242364024259,
+          "99.99" : 0.02443242364024259,
+          "100.00" : 0.02443242364024259
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.024044489272958266,
+             0.02443242364024259,
+             0.023998297073135656,
+             0.02424593125792028,
+             0.024047648231834157
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "syllable",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.038333496470413765,
+       "scoreError": 0.0003902968542002852,
+       "scoreConfidence" : [
+          0.03794319961621348,
+          0.03872379332461405
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.03762544954026398,
+          "25.00" : 0.03794305746700282,
+          "50.00" : 0.03837097886697316,
+          "75.00" : 0.03870519427554501,
+          "90.00" : 0.03877116858223342,
+          "99.00" : 0.03877116858223342,
+          "99.90" : 0.03877116858223342,
+          "99.99" : 0.03877116858223342,
+          "100.00" : 0.03877116858223342
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.03837097886697316,
+             0.038639219968856595,
+             0.03762544954026398,
+             0.038260665393741664,
+             0.03877116858223342
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "ids",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.031151049439882755,
+       "scoreError": 0.00013948008111670256,
+       "scoreConfidence" : [
+          0.031011569358766054,
+          0.031290529520999456
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.03100993283880698,
+          "25.00" : 0.031020435762873583,
+          "50.00" : 0.031120871523260853,
+          "75.00" : 0.031296752075202876,
+          "90.00" : 0.03140532143963328,
+          "99.00" : 0.03140532143963328,
+          "99.90" : 0.03140532143963328,
+          "99.99" : 0.03140532143963328,
+          "100.00" : 0.03140532143963328
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.031120871523260853,
+             0.03140532143963328,
+             0.03118818271077247,
+             0.03100993283880698,
+             0.03103093868694019
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "kanaIds",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.024895087888248298,
+       "scoreError": 0.0012284805056732235,
+       "scoreConfidence" : [
+          0.023666607382575075,
+          0.02612356839392152
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.022840400428411914,
+          "25.00" : 0.023704128022240957,
+          "50.00" : 0.024903800082036326,
+          "75.00" : 0.02608169165736162,
+          "90.00" : 0.026678350203951418,
+          "99.00" : 0.026678350203951418,
+          "99.90" : 0.026678350203951418,
+          "99.99" : 0.026678350203951418,
+          "100.00" : 0.026678350203951418
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.022840400428411914,
+             0.024567855616070004,
+             0.025485033110771826,
+             0.024903800082036326,
+             0.026678350203951418
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "syllable",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.0273155138425707,
+       "scoreError": 0.00045640263101959054,
+       "scoreConfidence" : [
+          0.02685911121155111,
+          0.02777191647359029
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.02694902305167952,
+          "25.00" : 0.02697769644175664,
+          "50.00" : 0.02701287540353779,
+          "75.00" : 0.027804650462901204,
+          "90.00" : 0.028181795443024467,
+          "99.00" : 0.028181795443024467,
+          "99.90" : 0.028181795443024467,
+          "99.99" : 0.028181795443024467,
+          "100.00" : 0.028181795443024467
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.02700636983183376,
+             0.02701287540353779,
+             0.027427505482777944,
+             0.02694902305167952,
+             0.028181795443024467
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "ids",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.022043383148795618,
+       "scoreError": 0.0005298173158952644,
+       "scoreConfidence" : [
+          0.021513565832900355,
+          0.02257320046469088
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.02137905498830036,
+          "25.00" : 0.021413122644118272,
+          "50.00" : 0.022244135625386175,
+          "75.00" : 0.022573267415177685,
+          "90.00" : 0.022750424794774474,
+          "99.00" : 0.022750424794774474,
+          "99.90" : 0.022750424794774474,
+          "99.99" : 0.022750424794774474,
+          "100.00" : 0.022750424794774474
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.022396110035580896,
+             0.022244135625386175,
+             0.022750424794774474,
+             0.021447190299936185,
+             0.02137905498830036
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "kanaIds",
+          "wordCount" : "100"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.025014084573459144,
+       "scoreError": 0.00028721338620596855,
+       "scoreConfidence" : [
+          0.024726871187253176,
+          0.02530129795966511
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.024629369852817593,
+          "25.00" : 0.024736841928977883,
+          "50.00" : 0.02488258219885231,
+          "75.00" : 0.025357078405243823,
+          "90.00" : 0.025362301615885135,
+          "99.00" : 0.025362301615885135,
+          "99.90" : 0.025362301615885135,
+          "99.99" : 0.025362301615885135,
+          "100.00" : 0.025362301615885135
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.024629369852817593,
+             0.025351855194602514,
+             0.025362301615885135,
+             0.02488258219885231,
+             0.024844314005138177
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "syllable",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.03849465911116103,
+       "scoreError": 0.0003968546990313579,
+       "scoreConfidence" : [
+          0.03809780441212968,
+          0.03889151381019239
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.03800104365569658,
+          "25.00" : 0.03806732359878692,
+          "50.00" : 0.038430337152270774,
+          "75.00" : 0.03895415560298027,
+          "90.00" : 0.03905292070088734,
+          "99.00" : 0.03905292070088734,
+          "99.90" : 0.03905292070088734,
+          "99.99" : 0.03905292070088734,
+          "100.00" : 0.03905292070088734
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.038855390505073195,
+             0.03800104365569658,
+             0.038430337152270774,
+             0.03905292070088734,
+             0.03813360354187727
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "ids",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.03405491028931675,
+       "scoreError": 0.0020799513500810232,
+       "scoreConfidence" : [
+          0.03197495893923573,
+          0.036134861639397775
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.03208964971149021,
+          "25.00" : 0.03226484426743602,
+          "50.00" : 0.03247740857152105,
+          "75.00" : 0.03663372717009534,
+          "90.00" : 0.036996860104114404,
+          "99.00" : 0.036996860104114404,
+          "99.90" : 0.036996860104114404,
+          "99.99" : 0.036996860104114404,
+          "100.00" : 0.036996860104114404
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.03247740857152105,
+             0.03244003882338183,
+             0.03208964971149021,
+             0.03627059423607627,
+             0.036996860104114404
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  },
+  {
+    "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+    "mode" : "avgt",
+    "compilationMode": "Production",
+    "configurationName" : "main",
+    "warmupIterations" : 5,
+    "warmupTime" : "1 sec",
+    "measurementIterations" : 5,
+    "measurementTime" : "1 sec",
+    "params" : {
+          "vocabulary" : "kanaIds",
+          "wordCount" : "1000"
+    },
+    "advanced" : {
+          
+    },
+    "primaryMetric" : {
+       "score": 0.025087221066212268,
+       "scoreError": 0.00034135307474153444,
+       "scoreConfidence" : [
+          0.024745867991470733,
+          0.025428574140953803
+       ],
+       "scorePercentiles" : {
+          "0.00" : 0.024743088704965922,
+          "25.00" : 0.02476960960321324,
+          "50.00" : 0.025084187341772153,
+          "75.00" : 0.025406349391431354,
+          "90.00" : 0.025722400389483938,
+          "99.00" : 0.025722400389483938,
+          "99.90" : 0.025722400389483938,
+          "99.99" : 0.025722400389483938,
+          "100.00" : 0.025722400389483938
+       },
+       "scoreUnit" : "ms/op",
+       "rawData" : [
+           [
+             0.024743088704965922,
+             0.024796130501460564,
+             0.025084187341772153,
+             0.025090298393378774,
+             0.025722400389483938
+           ]
+       ]
+    },
+    "secondaryMetrics" : {
+    }
+  }
+]
