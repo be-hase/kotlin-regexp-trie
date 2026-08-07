@@ -132,10 +132,7 @@ class RegexpTrieBenchmark {
                     if (pattern[i] == '\\') i++
                     val end = pattern[i]
                     i++
-                    for (member in (lastChar + 1)..end) {
-                        if (member in CLASS_META_CHARS) sb.append('\\')
-                        sb.append(member)
-                    }
+                    appendEscapedMembers(sb, (lastChar + 1)..end)
                     lastChar = end
                 }
                 else -> {
@@ -146,6 +143,16 @@ class RegexpTrieBenchmark {
             }
         }
         return sb.toString()
+    }
+
+    private fun appendEscapedMembers(
+        sb: StringBuilder,
+        members: CharRange,
+    ) {
+        for (member in members) {
+            if (member in CLASS_META_CHARS) sb.append('\\')
+            sb.append(member)
+        }
     }
 
     companion object {
