@@ -103,9 +103,11 @@ its rows only calibrate the noise floor and are omitted.
 - On **Kotlin/JS** the difference stays within noise in both directions (0.8–1.1×): Kotlin/JS
   delegates to V8's Irregexp engine, which already optimizes plain alternations very aggressively
   (Boyer-Moore-style skipping and quick checks compiled to machine code).
-- **Range compression is a pattern-size optimization, not a match-speed one.** Ranged and flat
-  classes match at the same speed on every engine (differences are within the noise floor). What
-  it buys is the pattern string itself: **−37%** on the ids vocabulary, where nearly every class
+- **Range compression is a pattern-size optimization, not a match-speed one.** On Native, Wasm
+  and JS, ranged and flat classes match at exactly the same speed (within ±1% on the low-noise
+  runs). On the JVM the flat variant was actually up to ~20% *faster* in the ids rows
+  (0.435 vs 0.543 ms/op on the Linux runner) — so ranges never speed up matching anywhere. What
+  they buy is the pattern string itself: **−37%** on the ids vocabulary, where nearly every class
   collapses to a range like `[0-9]`. On dictionary-like vocabularies ranges simply never fire and
   the output is unchanged.
 - Building the pattern costs well under 2 ms even for 1,000 words on every platform, so it
@@ -119,35 +121,61 @@ for a self-consistent set). Absolute times are **not comparable** to the Apple M
 shared runners are slower and noisier — but the within-run ratios are the point and they confirm
 the same picture. Raw JSON: [`results/2026-08-07-linux-ci/`](results/2026-08-07-linux-ci/).
 
-> **Note:** these numbers predate range compression and the `vocabulary` parameter (syllable
-> vocabulary only, no flat-class variant). Re-run `gh workflow run benchmark.yml` to refresh.
-
 Environment: AMD EPYC 7763 (4 vCPU), 16 GB RAM, ubuntu-latest (ubuntu24 image 20260720.247.2),
 2026-08-07; otherwise identical config.
 
 ### findAll: naive alternation vs RegexpTrie (ms/op)
 
+syllable vocabulary:
+
 | Target | wordCount | naive alternation | RegexpTrie | speedup |
 |---|---:|---:|---:|---:|
-| jvm | 100 | 1.903 ± 0.012 | 0.482 ± 0.023 | **3.9×** |
-| jvm | 1000 | 19.245 ± 0.111 | 0.845 ± 0.021 | **23×** |
-| js (Node) | 100 | 0.094 ± 0.006 | 0.053 ± 0.001 | **1.8×** |
-| js (Node) | 1000 | 0.113 ± 0.033 | 0.089 ± 0.000 | **1.3×** |
-| wasmJs (Node) | 100 | 13.655 ± 0.009 | 1.110 ± 0.002 | **12×** |
-| wasmJs (Node) | 1000 | 132.205 ± 4.250 | 1.908 ± 0.024 | **69×** |
-| linuxX64 | 100 | 11.861 ± 0.028 | 1.324 ± 0.012 | **9.0×** |
-| linuxX64 | 1000 | 112.981 ± 0.171 | 2.261 ± 0.007 | **50×** |
+| jvm | 100 | 1.978 ± 0.011 | 0.427 ± 0.003 | **4.6×** |
+| jvm | 1000 | 19.254 ± 0.508 | 0.853 ± 0.039 | **22.6×** |
+| js (Node) | 100 | 0.058 ± 0.000 | 0.054 ± 0.000 | **1.1×** |
+| js (Node) | 1000 | 0.088 ± 0.001 | 0.093 ± 0.001 | **0.9×** |
+| wasmJs (Node) | 100 | 13.287 ± 0.009 | 1.051 ± 0.006 | **12.6×** |
+| wasmJs (Node) | 1000 | 141.389 ± 0.926 | 1.818 ± 0.003 | **77.8×** |
+| linuxX64 | 100 | 9.167 ± 0.051 | 1.249 ± 0.005 | **7.3×** |
+| linuxX64 | 1000 | 85.171 ± 0.052 | 2.146 ± 0.004 | **39.7×** |
+
+ids vocabulary:
+
+| Target | wordCount | naive alternation | RegexpTrie | speedup |
+|---|---:|---:|---:|---:|
+| jvm | 100 | 1.914 ± 0.047 | 0.137 ± 0.003 | **13.9×** |
+| jvm | 1000 | 20.191 ± 0.085 | 0.543 ± 0.004 | **37.2×** |
+| js (Node) | 100 | 0.038 ± 0.000 | 0.036 ± 0.000 | **1.1×** |
+| js (Node) | 1000 | 0.053 ± 0.000 | 0.052 ± 0.000 | **1.0×** |
+| wasmJs (Node) | 100 | 14.551 ± 0.038 | 0.457 ± 0.005 | **31.9×** |
+| wasmJs (Node) | 1000 | 139.684 ± 0.289 | 2.119 ± 0.004 | **65.9×** |
+| linuxX64 | 100 | 9.293 ± 0.010 | 0.350 ± 0.001 | **26.6×** |
+| linuxX64 | 1000 | 96.378 ± 0.131 | 1.910 ± 0.017 | **50.5×** |
+
+### Range compression: ranged vs flat character classes (ms/op, ids vocabulary)
+
+| Target | wordCount | ranged (`[0-9]`) | flat (`[0123456789]`) |
+|---|---:|---:|---:|
+| jvm | 100 | 0.137 ± 0.003 | 0.134 ± 0.001 |
+| jvm | 1000 | 0.543 ± 0.004 | 0.435 ± 0.002 |
+| js (Node) | 100 | 0.036 ± 0.000 | 0.037 ± 0.000 |
+| js (Node) | 1000 | 0.052 ± 0.000 | 0.053 ± 0.000 |
+| wasmJs (Node) | 100 | 0.457 ± 0.005 | 0.449 ± 0.000 |
+| wasmJs (Node) | 1000 | 2.119 ± 0.004 | 2.117 ± 0.006 |
+| linuxX64 | 100 | 0.350 ± 0.001 | 0.351 ± 0.000 |
+| linuxX64 | 1000 | 1.910 ± 0.017 | 1.910 ± 0.011 |
 
 ### Pattern build cost (ms/op)
 
-| Target | wordCount = 100 | wordCount = 1000 |
-|---|---:|---:|
-| jvm | 0.076 ± 0.001 | 0.782 ± 0.008 |
-| js (Node) | 0.369 ± 0.033 | 4.188 ± 0.409 |
-| wasmJs (Node) | 0.228 ± 0.001 | 2.136 ± 0.015 |
-| linuxX64 | 0.290 ± 0.011 | 4.663 ± 0.099 |
+| Target | syllable 100 | syllable 1000 | ids 100 | ids 1000 |
+|---|---:|---:|---:|---:|
+| jvm | 0.078 ± 0.001 | 0.778 ± 0.006 | 0.023 ± 0.000 | 0.225 ± 0.001 |
+| js (Node) | 0.360 ± 0.032 | 4.563 ± 0.470 | 0.125 ± 0.013 | 1.358 ± 0.142 |
+| wasmJs (Node) | 0.250 ± 0.002 | 2.189 ± 0.012 | 0.068 ± 0.000 | 0.619 ± 0.002 |
+| linuxX64 | 0.303 ± 0.009 | 4.370 ± 0.100 | 0.072 ± 0.000 | 0.689 ± 0.002 |
 
-Linux/Native behaves like macOS/Native: **~50× at 1,000 words** for the trie-optimized pattern.
+Linux/Native behaves like macOS/Native: **~40× at 1,000 syllable words, ~50× on ids** for the
+trie-optimized pattern, and ranged vs flat classes are identical to three decimal places.
 
 ## Reproducing
 

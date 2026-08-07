@@ -22,35 +22,36 @@
         "measurementTime" : "1 s",
         "measurementBatchSize" : 1,
         "params" : {
+            "vocabulary" : "syllable",
             "wordCount" : "100"
         },
         "primaryMetric" : {
-            "score" : 0.07638087199687961,
-            "scoreError" : 0.0012498156018671467,
+            "score" : 0.07774566255063617,
+            "scoreError" : 8.409710296021284E-4,
             "scoreConfidence" : [
-                0.07513105639501247,
-                0.07763068759874675
+                0.07690469152103405,
+                0.07858663358023829
             ],
             "scorePercentiles" : {
-                "0.0" : 0.0759968153635742,
-                "50.0" : 0.07629032779133618,
-                "90.0" : 0.07687247467527476,
-                "95.0" : 0.07687247467527476,
-                "99.0" : 0.07687247467527476,
-                "99.9" : 0.07687247467527476,
-                "99.99" : 0.07687247467527476,
-                "99.999" : 0.07687247467527476,
-                "99.9999" : 0.07687247467527476,
-                "100.0" : 0.07687247467527476
+                "0.0" : 0.07757079961225281,
+                "50.0" : 0.07767307644547924,
+                "90.0" : 0.07810431126034671,
+                "95.0" : 0.07810431126034671,
+                "99.0" : 0.07810431126034671,
+                "99.9" : 0.07810431126034671,
+                "99.99" : 0.07810431126034671,
+                "99.999" : 0.07810431126034671,
+                "99.9999" : 0.07810431126034671,
+                "100.0" : 0.07810431126034671
             },
             "scoreUnit" : "ms/op",
             "rawData" : [
                 [
-                    0.07629032779133618,
-                    0.07626311123818237,
-                    0.0759968153635742,
-                    0.07648163091603054,
-                    0.07687247467527476
+                    0.07767307644547924,
+                    0.07779039345154767,
+                    0.07758973198355441,
+                    0.07757079961225281,
+                    0.07810431126034671
                 ]
             ]
         },
@@ -80,35 +81,154 @@
         "measurementTime" : "1 s",
         "measurementBatchSize" : 1,
         "params" : {
+            "vocabulary" : "syllable",
             "wordCount" : "1000"
         },
         "primaryMetric" : {
-            "score" : 0.7817846445360314,
-            "scoreError" : 0.007782166729406472,
+            "score" : 0.7775585351635362,
+            "scoreError" : 0.00592706710391005,
             "scoreConfidence" : [
-                0.7740024778066249,
-                0.7895668112654378
+                0.7716314680596262,
+                0.7834856022674462
             ],
             "scorePercentiles" : {
-                "0.0" : 0.7800879322957198,
-                "50.0" : 0.7806630460218409,
-                "90.0" : 0.7843534968652037,
-                "95.0" : 0.7843534968652037,
-                "99.0" : 0.7843534968652037,
-                "99.9" : 0.7843534968652037,
-                "99.99" : 0.7843534968652037,
-                "99.999" : 0.7843534968652037,
-                "99.9999" : 0.7843534968652037,
-                "100.0" : 0.7843534968652037
+                "0.0" : 0.7762568386346005,
+                "50.0" : 0.7769087624223603,
+                "90.0" : 0.7797717934528449,
+                "95.0" : 0.7797717934528449,
+                "99.0" : 0.7797717934528449,
+                "99.9" : 0.7797717934528449,
+                "99.99" : 0.7797717934528449,
+                "99.999" : 0.7797717934528449,
+                "99.9999" : 0.7797717934528449,
+                "100.0" : 0.7797717934528449
             },
             "scoreUnit" : "ms/op",
             "rawData" : [
                 [
-                    0.7835783398590447,
-                    0.7800879322957198,
-                    0.7806630460218409,
-                    0.7802404076383477,
-                    0.7843534968652037
+                    0.776325903875969,
+                    0.7797717934528449,
+                    0.7785293774319066,
+                    0.7762568386346005,
+                    0.7769087624223603
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.buildPattern",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "ids",
+            "wordCount" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 0.022972656368846853,
+            "scoreError" : 1.9717843835024413E-4,
+            "scoreConfidence" : [
+                0.02277547793049661,
+                0.023169834807197098
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.022917739906512077,
+                "50.0" : 0.02297345270580669,
+                "90.0" : 0.02303957402118839,
+                "95.0" : 0.02303957402118839,
+                "99.0" : 0.02303957402118839,
+                "99.9" : 0.02303957402118839,
+                "99.99" : 0.02303957402118839,
+                "99.999" : 0.02303957402118839,
+                "99.9999" : 0.02303957402118839,
+                "100.0" : 0.02303957402118839
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.02297345270580669,
+                    0.022917739906512077,
+                    0.02300441620105309,
+                    0.02292809900967402,
+                    0.02303957402118839
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.buildPattern",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "ids",
+            "wordCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.22512733068842286,
+            "scoreError" : 7.33673912397619E-4,
+            "scoreConfidence" : [
+                0.22439365677602524,
+                0.22586100460082048
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.22482902719712294,
+                "50.0" : 0.22515016970515417,
+                "90.0" : 0.2253298039083558,
+                "95.0" : 0.2253298039083558,
+                "99.0" : 0.2253298039083558,
+                "99.9" : 0.2253298039083558,
+                "99.99" : 0.2253298039083558,
+                "99.999" : 0.2253298039083558,
+                "99.9999" : 0.2253298039083558,
+                "100.0" : 0.2253298039083558
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.22524143143436162,
+                    0.22482902719712294,
+                    0.22515016970515417,
+                    0.2250862211971197,
+                    0.2253298039083558
                 ]
             ]
         },
@@ -138,35 +258,36 @@
         "measurementTime" : "1 s",
         "measurementBatchSize" : 1,
         "params" : {
+            "vocabulary" : "syllable",
             "wordCount" : "100"
         },
         "primaryMetric" : {
-            "score" : 1.9029994800263696,
-            "scoreError" : 0.012199044747777683,
+            "score" : 1.9783793184747283,
+            "scoreError" : 0.01114156401336869,
             "scoreConfidence" : [
-                1.8908004352785919,
-                1.9151985247741474
+                1.9672377544613595,
+                1.989520882488097
             ],
             "scorePercentiles" : {
-                "0.0" : 1.9008585996204934,
-                "50.0" : 1.9017845095057033,
-                "90.0" : 1.9085626742857142,
-                "95.0" : 1.9085626742857142,
-                "99.0" : 1.9085626742857142,
-                "99.9" : 1.9085626742857142,
-                "99.99" : 1.9085626742857142,
-                "99.999" : 1.9085626742857142,
-                "99.9999" : 1.9085626742857142,
-                "100.0" : 1.9085626742857142
+                "0.0" : 1.9761806351084812,
+                "50.0" : 1.9766892648221344,
+                "90.0" : 1.9827378594059406,
+                "95.0" : 1.9827378594059406,
+                "99.0" : 1.9827378594059406,
+                "99.9" : 1.9827378594059406,
+                "99.99" : 1.9827378594059406,
+                "99.999" : 1.9827378594059406,
+                "99.9999" : 1.9827378594059406,
+                "100.0" : 1.9827378594059406
             },
             "scoreUnit" : "ms/op",
             "rawData" : [
                 [
-                    1.9008585996204934,
-                    1.902488011406844,
-                    1.901303605313093,
-                    1.9017845095057033,
-                    1.9085626742857142
+                    1.9799733498023715,
+                    1.976315483234714,
+                    1.9761806351084812,
+                    1.9766892648221344,
+                    1.9827378594059406
                 ]
             ]
         },
@@ -196,35 +317,36 @@
         "measurementTime" : "1 s",
         "measurementBatchSize" : 1,
         "params" : {
+            "vocabulary" : "syllable",
             "wordCount" : "1000"
         },
         "primaryMetric" : {
-            "score" : 19.24535857735849,
-            "scoreError" : 0.11141723303304046,
+            "score" : 19.254033255515242,
+            "scoreError" : 0.508471563025821,
             "scoreConfidence" : [
-                19.13394134432545,
-                19.356775810391532
+                18.74556169248942,
+                19.762504818541064
             ],
             "scorePercentiles" : {
-                "0.0" : 19.22152783018868,
-                "50.0" : 19.238396576923076,
-                "90.0" : 19.293936403846153,
-                "95.0" : 19.293936403846153,
-                "99.0" : 19.293936403846153,
-                "99.9" : 19.293936403846153,
-                "99.99" : 19.293936403846153,
-                "99.999" : 19.293936403846153,
-                "99.9999" : 19.293936403846153,
-                "100.0" : 19.293936403846153
+                "0.0" : 19.16317449056604,
+                "50.0" : 19.19541441509434,
+                "90.0" : 19.48417025,
+                "95.0" : 19.48417025,
+                "99.0" : 19.48417025,
+                "99.9" : 19.48417025,
+                "99.99" : 19.48417025,
+                "99.999" : 19.48417025,
+                "99.9999" : 19.48417025,
+                "100.0" : 19.48417025
             },
             "scoreUnit" : "ms/op",
             "rawData" : [
                 [
-                    19.238396576923076,
-                    19.24682301923077,
-                    19.226109056603775,
-                    19.293936403846153,
-                    19.22152783018868
+                    19.183374660377357,
+                    19.16317449056604,
+                    19.48417025,
+                    19.244032461538463,
+                    19.19541441509434
                 ]
             ]
         },
@@ -233,7 +355,7 @@
     },
     {
         "jmhVersion" : "1.37",
-        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.naiveAlternationFindAll",
         "mode" : "avgt",
         "threads" : 1,
         "forks" : 1,
@@ -254,35 +376,95 @@
         "measurementTime" : "1 s",
         "measurementBatchSize" : 1,
         "params" : {
+            "vocabulary" : "ids",
             "wordCount" : "100"
         },
         "primaryMetric" : {
-            "score" : 0.48188884765671,
-            "scoreError" : 0.022515851072855277,
+            "score" : 1.9136267677362089,
+            "scoreError" : 0.04675754323006971,
             "scoreConfidence" : [
-                0.4593729965838547,
-                0.5044046987295653
+                1.8668692245061391,
+                1.9603843109662786
             ],
             "scorePercentiles" : {
-                "0.0" : 0.4770176213638531,
-                "50.0" : 0.47948305608820707,
-                "90.0" : 0.4914138703339882,
-                "95.0" : 0.4914138703339882,
-                "99.0" : 0.4914138703339882,
-                "99.9" : 0.4914138703339882,
-                "99.99" : 0.4914138703339882,
-                "99.999" : 0.4914138703339882,
-                "99.9999" : 0.4914138703339882,
-                "100.0" : 0.4914138703339882
+                "0.0" : 1.8988738595825427,
+                "50.0" : 1.9128137476099427,
+                "90.0" : 1.9318205799614643,
+                "95.0" : 1.9318205799614643,
+                "99.0" : 1.9318205799614643,
+                "99.9" : 1.9318205799614643,
+                "99.99" : 1.9318205799614643,
+                "99.999" : 1.9318205799614643,
+                "99.9999" : 1.9318205799614643,
+                "100.0" : 1.9318205799614643
             },
             "scoreUnit" : "ms/op",
             "rawData" : [
                 [
-                    0.4781196668260038,
-                    0.4770176213638531,
-                    0.47948305608820707,
-                    0.4914138703339882,
-                    0.4834100236714976
+                    1.9318205799614643,
+                    1.9128137476099427,
+                    1.916614683908046,
+                    1.8988738595825427,
+                    1.9080109676190475
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.naiveAlternationFindAll",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "ids",
+            "wordCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 20.191381736000004,
+            "scoreError" : 0.08520668474284429,
+            "scoreConfidence" : [
+                20.10617505125716,
+                20.276588420742847
+            ],
+            "scorePercentiles" : {
+                "0.0" : 20.1623651,
+                "50.0" : 20.19846076,
+                "90.0" : 20.21692242,
+                "95.0" : 20.21692242,
+                "99.0" : 20.21692242,
+                "99.9" : 20.21692242,
+                "99.99" : 20.21692242,
+                "99.999" : 20.21692242,
+                "99.9999" : 20.21692242,
+                "100.0" : 20.21692242
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    20.21692242,
+                    20.19846076,
+                    20.20385748,
+                    20.17530292,
+                    20.1623651
                 ]
             ]
         },
@@ -312,35 +494,449 @@
         "measurementTime" : "1 s",
         "measurementBatchSize" : 1,
         "params" : {
-            "wordCount" : "1000"
+            "vocabulary" : "syllable",
+            "wordCount" : "100"
         },
         "primaryMetric" : {
-            "score" : 0.8449648877903198,
-            "scoreError" : 0.0210140056896961,
+            "score" : 0.42697659039130487,
+            "scoreError" : 0.002844015663422216,
             "scoreConfidence" : [
-                0.8239508821006236,
-                0.8659788934800159
+                0.4241325747278826,
+                0.4298206060547271
             ],
             "scorePercentiles" : {
-                "0.0" : 0.8401841007556675,
-                "50.0" : 0.8429020606571188,
-                "90.0" : 0.8527792941176471,
-                "95.0" : 0.8527792941176471,
-                "99.0" : 0.8527792941176471,
-                "99.9" : 0.8527792941176471,
-                "99.99" : 0.8527792941176471,
-                "99.999" : 0.8527792941176471,
-                "99.9999" : 0.8527792941176471,
-                "100.0" : 0.8527792941176471
+                "0.0" : 0.4259192073222648,
+                "50.0" : 0.42708069128949616,
+                "90.0" : 0.42784065782720276,
+                "95.0" : 0.42784065782720276,
+                "99.0" : 0.42784065782720276,
+                "99.9" : 0.42784065782720276,
+                "99.99" : 0.42784065782720276,
+                "99.999" : 0.42784065782720276,
+                "99.9999" : 0.42784065782720276,
+                "100.0" : 0.42784065782720276
             },
             "scoreUnit" : "ms/op",
             "rawData" : [
                 [
-                    0.8483833271186441,
-                    0.840575656302521,
-                    0.8401841007556675,
-                    0.8429020606571188,
-                    0.8527792941176471
+                    0.426632273347548,
+                    0.42784065782720276,
+                    0.42708069128949616,
+                    0.42741012217001284,
+                    0.4259192073222648
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "syllable",
+            "wordCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.8525260118363593,
+            "scoreError" : 0.03898472257439078,
+            "scoreConfidence" : [
+                0.8135412892619686,
+                0.8915107344107501
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.8438588853288365,
+                "50.0" : 0.8496288006785412,
+                "90.0" : 0.8678833304423244,
+                "95.0" : 0.8678833304423244,
+                "99.0" : 0.8678833304423244,
+                "99.9" : 0.8678833304423244,
+                "99.99" : 0.8678833304423244,
+                "99.999" : 0.8678833304423244,
+                "99.9999" : 0.8678833304423244,
+                "100.0" : 0.8678833304423244
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.8496288006785412,
+                    0.8570888131962296,
+                    0.8678833304423244,
+                    0.844170229535865,
+                    0.8438588853288365
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "ids",
+            "wordCount" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 0.13729718417366507,
+            "scoreError" : 0.003207099809348705,
+            "scoreConfidence" : [
+                0.13409008436431635,
+                0.1405042839830138
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.13593280565371024,
+                "50.0" : 0.13763199642218246,
+                "90.0" : 0.13810807774095554,
+                "95.0" : 0.13810807774095554,
+                "99.0" : 0.13810807774095554,
+                "99.9" : 0.13810807774095554,
+                "99.99" : 0.13810807774095554,
+                "99.999" : 0.13810807774095554,
+                "99.9999" : 0.13810807774095554,
+                "100.0" : 0.13810807774095554
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.13763199642218246,
+                    0.13810807774095554,
+                    0.13765109028351225,
+                    0.1371619507679649,
+                    0.13593280565371024
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFindAll",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "ids",
+            "wordCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.543296930220056,
+            "scoreError" : 0.004042436719547128,
+            "scoreConfidence" : [
+                0.5392544935005088,
+                0.5473393669396032
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.5419123434452872,
+                "50.0" : 0.5438593461956521,
+                "90.0" : 0.5441550903155604,
+                "95.0" : 0.5441550903155604,
+                "99.0" : 0.5441550903155604,
+                "99.9" : 0.5441550903155604,
+                "99.99" : 0.5441550903155604,
+                "99.999" : 0.5441550903155604,
+                "99.9999" : 0.5441550903155604,
+                "100.0" : 0.5441550903155604
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.5441268472826087,
+                    0.5424310238611714,
+                    0.5419123434452872,
+                    0.5441550903155604,
+                    0.5438593461956521
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "syllable",
+            "wordCount" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 0.467694391642437,
+            "scoreError" : 0.016496592339495023,
+            "scoreConfidence" : [
+                0.45119779930294196,
+                0.484190983981932
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.4636572173308619,
+                "50.0" : 0.46691805646290246,
+                "90.0" : 0.4749147924976258,
+                "95.0" : 0.4749147924976258,
+                "99.0" : 0.4749147924976258,
+                "99.9" : 0.4749147924976258,
+                "99.99" : 0.4749147924976258,
+                "99.999" : 0.4749147924976258,
+                "99.9999" : 0.4749147924976258,
+                "100.0" : 0.4749147924976258
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.4749147924976258,
+                    0.46735183512377393,
+                    0.4636572173308619,
+                    0.46691805646290246,
+                    0.46563005679702046
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "syllable",
+            "wordCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.8641320057832231,
+            "scoreError" : 0.02577322274253824,
+            "scoreConfidence" : [
+                0.8383587830406849,
+                0.8899052285257614
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.8537697107508533,
+                "50.0" : 0.8646453301642179,
+                "90.0" : 0.8710900774586597,
+                "95.0" : 0.8710900774586597,
+                "99.0" : 0.8710900774586597,
+                "99.9" : 0.8710900774586597,
+                "99.99" : 0.8710900774586597,
+                "99.999" : 0.8710900774586597,
+                "99.9999" : 0.8710900774586597,
+                "100.0" : 0.8710900774586597
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.8624982568965517,
+                    0.8537697107508533,
+                    0.8710900774586597,
+                    0.8646453301642179,
+                    0.8686566536458333
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "ids",
+            "wordCount" : "100"
+        },
+        "primaryMetric" : {
+            "score" : 0.13370912313780756,
+            "scoreError" : 9.940406778078292E-4,
+            "scoreConfidence" : [
+                0.13271508245999972,
+                0.1347031638156154
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.13331918272690924,
+                "50.0" : 0.13371957513368984,
+                "90.0" : 0.13394088070692195,
+                "95.0" : 0.13394088070692195,
+                "99.0" : 0.13394088070692195,
+                "99.9" : 0.13394088070692195,
+                "99.99" : 0.13394088070692195,
+                "99.999" : 0.13394088070692195,
+                "99.9999" : 0.13394088070692195,
+                "100.0" : 0.13394088070692195
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.13362522685370742,
+                    0.13394088070692195,
+                    0.13371957513368984,
+                    0.13394075026780933,
+                    0.13331918272690924
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "dev.hsbrysk.regexptrie.benchmark.RegexpTrieBenchmark.regexpTrieFlatClassFindAll",
+        "mode" : "avgt",
+        "threads" : 1,
+        "forks" : 1,
+        "jvm" : "/usr/lib/jvm/temurin-17-jdk-amd64/bin/java",
+        "jvmArgs" : [
+            "-Dfile.encoding=UTF-8",
+            "-Duser.country",
+            "-Duser.language=en",
+            "-Duser.variant"
+        ],
+        "jdkVersion" : "17.0.19",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "17.0.19+10",
+        "warmupIterations" : 5,
+        "warmupTime" : "1 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "1 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "vocabulary" : "ids",
+            "wordCount" : "1000"
+        },
+        "primaryMetric" : {
+            "score" : 0.4349276226362405,
+            "scoreError" : 0.0024904329655096587,
+            "scoreConfidence" : [
+                0.43243718967073086,
+                0.4374180556017502
+            ],
+            "scorePercentiles" : {
+                "0.0" : 0.4345255716768028,
+                "50.0" : 0.43471934680573665,
+                "90.0" : 0.43606962031386226,
+                "95.0" : 0.43606962031386226,
+                "99.0" : 0.43606962031386226,
+                "99.9" : 0.43606962031386226,
+                "99.99" : 0.43606962031386226,
+                "99.999" : 0.43606962031386226,
+                "99.9999" : 0.43606962031386226,
+                "100.0" : 0.43606962031386226
+            },
+            "scoreUnit" : "ms/op",
+            "rawData" : [
+                [
+                    0.43606962031386226,
+                    0.4345255716768028,
+                    0.43455534057341444,
+                    0.43471934680573665,
+                    0.43476823381138635
                 ]
             ]
         },
