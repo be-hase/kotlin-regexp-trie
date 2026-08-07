@@ -87,6 +87,9 @@ val anchored = Regex("^" + trie.toRegexString() + "$")
   should not append a quantifier to when embedding: `(?!)?` matches the empty string.)
 - **Empty string** — adding `""` makes the whole pattern optional, e.g.
   `RegexpTrie("foo", "")` produces `(?:(?:foo)?)`.
+- **Character classes** — sibling single-character branches are merged into a character class,
+  and runs of 3+ consecutive code points collapse into ranges: `RegexpTrie("a", "b", "c", "x")`
+  produces `(?:[a-cx])`.
 - **Portable escaping** — each regex meta character is escaped individually (no platform-specific
   constructs like the JVM's `\Q...\E`), so the generated pattern is identical and valid on every
   Kotlin platform.
@@ -96,10 +99,11 @@ val anchored = Regex("^" + trie.toRegexString() + "$")
 
 ## Benchmark
 
-Scanning text for a 1,000-word keyword list is **~26× faster on the JVM, ~41× on Kotlin/Native
-and ~86× on Wasm** than a naive `word1|word2|...` alternation (on JS the gap is marginal because
-V8 already optimizes alternations aggressively). See [benchmark/RESULTS.md](benchmark/RESULTS.md)
-for full results and methodology.
+Scanning text for a 1,000-word keyword list is **~24× faster on the JVM, ~39× on Kotlin/Native
+and ~84× on Wasm** than a naive `word1|word2|...` alternation (on JS the gap is marginal because
+V8 already optimizes alternations aggressively). Character-class ranges don't change match speed,
+but they shrink the generated pattern by ~37% on range-friendly vocabularies such as sequential
+id lists. See [benchmark/RESULTS.md](benchmark/RESULTS.md) for full results and methodology.
 
 ## Supported platforms
 
@@ -129,7 +133,7 @@ This library follows a long line of Regexp::Trie ports and trie-based regex gene
 - [php-regexp-trie](https://github.com/sters/php-regexp-trie) (PHP) by sters
 - [regex-trie](https://github.com/alexeld/regex-trie) (JavaScript) by alexeld
 - [regexgen](https://github.com/devongovett/regexgen) (JavaScript) by Devon Govett — goes further
-  with DFA minimization and character class ranges
+  with DFA minimization (shared suffixes, not just prefixes)
 - [trieregex](https://github.com/ermanh/trieregex) /
   [triegex](https://github.com/ZhukovAlexander/triegex) /
   [trrex](https://pypi.org/project/trrex/) (Python)

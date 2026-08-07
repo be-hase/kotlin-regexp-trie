@@ -14,7 +14,20 @@ class UnicodeTest {
 
     @Test
     fun bmpCharactersUseCharacterClass() {
+        // `い`(U+3044) and `う`(U+3046) are not consecutive (`ぅ` U+3045 sits between them),
+        // so they stay flat instead of becoming a range.
         assertEquals("(?:あ[いう])", RegexpTrie("あい", "あう").toRegexString())
+    }
+
+    @Test
+    fun consecutiveBmpCharactersCollapseIntoRange() {
+        // `ぁ`(U+3041), `あ`(U+3042), `ぃ`(U+3043) are consecutive code points.
+        val trie = RegexpTrie("ぁ", "あ", "ぃ")
+        assertEquals("(?:[ぁ-ぃ])", trie.toRegexString())
+
+        val regex = trie.toRegex()
+        assertTrue(regex.matches("あ"))
+        assertFalse(regex.matches("い")) // U+3044, outside the range
     }
 
     @Test

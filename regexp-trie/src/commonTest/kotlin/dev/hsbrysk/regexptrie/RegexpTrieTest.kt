@@ -24,8 +24,26 @@ class RegexpTrieTest {
 
     @Test
     fun characterClassOptimization() {
-        assertEquals("(?:[abc])", RegexpTrie("a", "b", "c").toRegexString())
+        assertEquals("(?:[a-c])", RegexpTrie("a", "b", "c").toRegexString())
         assertEquals("(?:a[bc])", RegexpTrie("ab", "ac").toRegexString())
+    }
+
+    @Test
+    fun twoConsecutiveCharactersStayFlat() {
+        // `[ab]` is shorter than `[a-b]`; ranges only pay off from 3 characters.
+        assertEquals("(?:[ab])", RegexpTrie("a", "b").toRegexString())
+    }
+
+    @Test
+    fun characterClassRanges() {
+        assertEquals("(?:[0-9])", RegexpTrie(('0'..'9').map { it.toString() }).toRegexString())
+        assertEquals("(?:[abx-z])", RegexpTrie("a", "b", "x", "y", "z").toRegexString())
+        assertEquals("(?:[a-cm-o])", RegexpTrie("a", "b", "c", "m", "n", "o").toRegexString())
+    }
+
+    @Test
+    fun optionalCharacterClassRange() {
+        assertEquals("(?:x[a-c]?)", RegexpTrie("x", "xa", "xb", "xc").toRegexString())
     }
 
     @Test

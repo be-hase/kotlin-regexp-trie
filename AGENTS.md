@@ -65,5 +65,6 @@ kotlin-regexp-trie is a Kotlin Multiplatform port of Perl's Regexp::Trie. It bui
 ## Implementation Notes
 
 - The trie is keyed per **code point** (edge = String of length 1 or 2), not per Char. Surrogates (paired or lone) are never merged into character classes: Unicode-aware engines (the JVM, JS with the `u` flag — which Kotlin/JS uses) match classes per code point, and a lone high + low surrogate sorted next to each other inside `[...]` would combine into a single code point. Optional surrogate pairs are wrapped in a group (`(?:😀)?`) so the pattern stays portable even to engines without Unicode mode, where `😀?` would quantify only the low surrogate.
-- Escaping is done per character (never `Regex.escape`, which produces JVM-only `\Q...\E`), keeping output identical on every platform.
+- Escaping is done per character (never `Regex.escape`, which produces JVM-only `\Q...\E`), keeping output identical on every platform. Character classes use their own escape set (`\ ] ^ - [`).
+- Inside a character class, runs of 3+ consecutive code points collapse into ranges (`[a-c]`; 2-character runs stay flat because `[ab]` is shorter than `[a-b]`). Range endpoints are escaped with the class escape set, so the only unescaped `-` in a class is a range hyphen.
 - An empty trie produces `(?!)` (matches nothing). Output is deterministic: children are sorted at generation time.

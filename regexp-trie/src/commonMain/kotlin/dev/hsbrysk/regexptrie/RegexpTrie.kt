@@ -8,9 +8,9 @@ package dev.hsbrysk.regexptrie
  *
  * This is a Kotlin Multiplatform port of Perl's
  * [Regexp::Trie](https://metacpan.org/pod/Regexp::Trie). The generated pattern only uses
- * non-capturing groups `(?:...)`, alternation `|`, character classes `[...]` and the `?`
- * quantifier, and every meta character is escaped individually, so the output is identical and
- * valid on every Kotlin platform (JVM, JS, Wasm, Native).
+ * non-capturing groups `(?:...)`, alternation `|`, character classes `[...]` (with ranges such
+ * as `[a-c]`) and the `?` quantifier, and every meta character is escaped individually, so the
+ * output is identical and valid on every Kotlin platform (JVM, JS, Wasm, Native).
  *
  * Words are added per code point, so words containing surrogate pairs (e.g. emoji) are handled
  * correctly on all platforms.
@@ -150,7 +150,7 @@ public class RegexpTrie public constructor(vararg words: String) {
         val all = alternatives.toMutableList()
         when {
             charClassChars.size == 1 -> all.add(escapeLiteral(charClassChars[0].toString()))
-            charClassChars.size > 1 -> all.add(charClassChars.joinToString("", "[", "]") { escapeInCharClass(it) })
+            charClassChars.size > 1 -> all.add(buildCharClass(charClassChars))
         }
         return if (all.size == 1) {
             // The only entry is an atom when it came from the character class candidates.
@@ -160,24 +160,12 @@ public class RegexpTrie public constructor(vararg words: String) {
         }
     }
 
-    private fun escapeLiteral(edge: String): String =
-        if (edge.length == 1 && edge[0] in META_CHARS) "\\" + edge else edge
-
-    private fun escapeInCharClass(char: Char): String =
-        if (char in META_CHARS_IN_CHAR_CLASS) "\\" + char else char.toString()
-
     private class TrieNode {
         val children: MutableMap<String, TrieNode> = mutableMapOf()
         var isTerminal: Boolean = false
     }
 
     public companion object {
-        // Do not use `Regex.escape`; on the JVM it produces `\Q...\E` blocks, which would make the
-        // generated pattern differ between platforms. Escaping each meta character individually
-        // keeps the output identical everywhere.
-        private const val META_CHARS = "\\^\$.|?*+()[]{}"
-        private const val META_CHARS_IN_CHAR_CLASS = "\\]^-["
-
         // A negative lookahead that can never succeed; the conventional "match nothing" pattern.
         private const val MATCH_NOTHING = "(?!)"
 
@@ -216,3 +204,43 @@ public fun buildRegexpTrie(block: RegexpTrie.() -> Unit): RegexpTrie = RegexpTri
 
 private fun String.hasSurrogatePairAt(index: Int): Boolean =
     this[index].isHighSurrogate() && index + 1 < length && this[index + 1].isLowSurrogate()
+
+// Do not use `Regex.escape`; on the JVM it produces `\Q...\E` blocks, which would make the
+// generated pattern differ between platforms. Escaping each meta character individually keeps
+// the output identical everywhere.
+private const val META_CHARS = "\\^\$.|?*+()[]{}"
+private const val META_CHARS_IN_CHAR_CLASS = "\\]^-["
+
+private fun escapeLiteral(edge: String): String = if (edge.length == 1 && edge[0] in META_CHARS) "\\" + edge else edge
+
+private fun escapeInCharClass(char: Char): String =
+    if (char in META_CHARS_IN_CHAR_CLASS) "\\" + char else char.toString()
+
+/**
+ * Renders [chars] (sorted by code point, distinct, non-surrogate) as a character class,
+ * collapsing each maximal run of consecutive code points of length 3 or more into a range
+ * (`[a-c]`). Two-character runs stay flat because `[ab]` is shorter than `[a-b]`. Range
+ * endpoints go through [escapeInCharClass], so the only unescaped `-` in the output is a
+ * range hyphen.
+ */
+private fun buildCharClass(chars: List<Char>): String = buildString {
+    append('[')
+    var start = 0
+    while (start < chars.size) {
+        var end = start
+        while (end + 1 < chars.size && chars[end + 1] == chars[end] + 1) {
+            end++
+        }
+        if (end - start >= 2) {
+            append(escapeInCharClass(chars[start]))
+            append('-')
+            append(escapeInCharClass(chars[end]))
+        } else {
+            for (index in start..end) {
+                append(escapeInCharClass(chars[index]))
+            }
+        }
+        start = end + 1
+    }
+    append(']')
+}
