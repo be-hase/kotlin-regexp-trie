@@ -9,8 +9,9 @@ package dev.hsbrysk.regexptrie
  * This is a Kotlin Multiplatform port of Perl's
  * [Regexp::Trie](https://metacpan.org/pod/Regexp::Trie). The generated pattern only uses
  * non-capturing groups `(?:...)`, alternation `|`, character classes `[...]` (with ranges such
- * as `[a-c]`) and the `?` quantifier, and every meta character is escaped individually, so the
- * output is identical and valid on every Kotlin platform (JVM, JS, Wasm, Native).
+ * as `[ぁ-ぃ]` for consecutive code points above U+00FF) and the `?` quantifier, and every meta
+ * character is escaped individually, so the output is identical and valid on every Kotlin
+ * platform (JVM, JS, Wasm, Native).
  *
  * Words are added per code point, so words containing surrogate pairs (e.g. emoji) are handled
  * correctly on all platforms.
@@ -218,10 +219,14 @@ private fun escapeInCharClass(char: Char): String =
 
 /**
  * Renders [chars] (sorted by code point, distinct, non-surrogate) as a character class,
- * collapsing each maximal run of consecutive code points of length 3 or more into a range
- * (`[a-c]`). Two-character runs stay flat because `[ab]` is shorter than `[a-b]`. Range
- * endpoints go through [escapeInCharClass], so the only unescaped `-` in the output is a
- * range hyphen.
+ * collapsing each maximal run of 3 or more consecutive code points into a range (`[ぁ-ぃ]`) —
+ * but only when the whole run lies above U+00FF. `java.util.regex` compiles classes that
+ * enumerate characters below U+0100 into a bitmap with O(1) membership tests, while a range
+ * becomes a pair of comparisons that measurably loses to the bitmap; above U+00FF enumerations
+ * fall back to a linear union chain and ranges win on both size and speed. Two-character runs
+ * stay flat because `[ab]` is shorter than `[a-b]`. Every character that needs in-class escaping
+ * is below U+0100, so range endpoints are never escaped and the only unescaped `-` in the output
+ * is a range hyphen.
  */
 private fun buildCharClass(chars: List<Char>): String = buildString {
     append('[')
@@ -231,10 +236,10 @@ private fun buildCharClass(chars: List<Char>): String = buildString {
         while (end + 1 < chars.size && chars[end + 1] == chars[end] + 1) {
             end++
         }
-        if (end - start >= 2) {
-            append(escapeInCharClass(chars[start]))
+        if (end - start >= 2 && chars[start] > '\u00FF') {
+            append(chars[start])
             append('-')
-            append(escapeInCharClass(chars[end]))
+            append(chars[end])
         } else {
             for (index in start..end) {
                 append(escapeInCharClass(chars[index]))

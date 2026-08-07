@@ -36,35 +36,35 @@ class EscapeTest {
     }
 
     @Test
-    fun rangeEndpointsAreEscaped() {
-        // `[`(0x5B), `\`(0x5C), `]`(0x5D), `^`(0x5E) form a consecutive run; both endpoints need
-        // escaping inside a class.
+    fun consecutiveMetaCharactersStayFlatAndEscaped() {
+        // `[`(0x5B), `\`(0x5C), `]`(0x5D), `^`(0x5E) form a consecutive run, but runs at or
+        // below U+00FF never become ranges — every member is emitted individually, escaped.
         val words = listOf("[", "\\", "]", "^")
         val trie = RegexpTrie(words)
-        assertEquals("""(?:[\[-\^])""", trie.toRegexString())
+        assertEquals("""(?:[\[\\\]\^])""", trie.toRegexString())
 
         val regex = trie.toRegex()
         for (word in words) {
             assertTrue(regex.matches(word), "should match $word")
         }
-        assertFalse(regex.matches("Z")) // 0x5A, just below the range
-        assertFalse(regex.matches("_")) // 0x5F, just above the range
+        assertFalse(regex.matches("Z")) // 0x5A, just below the run
+        assertFalse(regex.matches("_")) // 0x5F, just above the run
     }
 
     @Test
-    fun hyphenInsideRangeIsCoveredByTheRange() {
-        // `,`(0x2C), `-`(0x2D), `.`(0x2E) collapse into a range whose endpoints need no
-        // escaping; the `-` member is covered by the range itself.
+    fun consecutiveRunContainingHyphenStaysFlat() {
+        // `,`(0x2C), `-`(0x2D), `.`(0x2E): consecutive, but stays flat with the `-` escaped, so
+        // the class never contains an accidental range.
         val words = listOf(",", "-", ".")
         val trie = RegexpTrie(words)
-        assertEquals("(?:[,-.])", trie.toRegexString())
+        assertEquals("""(?:[,\-.])""", trie.toRegexString())
 
         val regex = trie.toRegex()
         for (word in words) {
             assertTrue(regex.matches(word), "should match $word")
         }
-        assertFalse(regex.matches("+")) // 0x2B, just below the range
-        assertFalse(regex.matches("/")) // 0x2F, just above the range
+        assertFalse(regex.matches("+")) // 0x2B, just below the run
+        assertFalse(regex.matches("/")) // 0x2F, just above the run
     }
 
     @Test

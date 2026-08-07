@@ -24,26 +24,43 @@ class RegexpTrieTest {
 
     @Test
     fun characterClassOptimization() {
-        assertEquals("(?:[a-c])", RegexpTrie("a", "b", "c").toRegexString())
+        assertEquals("(?:[abc])", RegexpTrie("a", "b", "c").toRegexString())
         assertEquals("(?:a[bc])", RegexpTrie("ab", "ac").toRegexString())
     }
 
     @Test
-    fun twoConsecutiveCharactersStayFlat() {
-        // `[ab]` is shorter than `[a-b]`; ranges only pay off from 3 characters.
-        assertEquals("(?:[ab])", RegexpTrie("a", "b").toRegexString())
+    fun latinOneCharactersNeverBecomeRanges() {
+        // Below U+0100 an enumerated class compiles to java.util.regex's bitmap (O(1) membership)
+        // while a range compiles to comparisons, so runs of ASCII/Latin-1 stay flat on purpose.
+        assertEquals("(?:[0123456789])", RegexpTrie(('0'..'9').map { it.toString() }).toRegexString())
+        assertEquals("(?:[abxyz])", RegexpTrie("a", "b", "x", "y", "z").toRegexString())
+        assertEquals("(?:[¡¢£])", RegexpTrie("¡", "¢", "£").toRegexString()) // U+00A1..U+00A3
     }
 
     @Test
-    fun characterClassRanges() {
-        assertEquals("(?:[0-9])", RegexpTrie(('0'..'9').map { it.toString() }).toRegexString())
-        assertEquals("(?:[abx-z])", RegexpTrie("a", "b", "x", "y", "z").toRegexString())
-        assertEquals("(?:[a-cm-o])", RegexpTrie("a", "b", "c", "m", "n", "o").toRegexString())
+    fun characterClassRangesAboveLatinOne() {
+        // `Ā`(U+0100), `ā`(U+0101), `Ă`(U+0102): the lowest code points that range-compress.
+        assertEquals("(?:[Ā-Ă])", RegexpTrie("Ā", "ā", "Ă").toRegexString())
+        // Mixed: flat ASCII singles followed by a range above U+00FF.
+        assertEquals("(?:[abĀ-Ă])", RegexpTrie("a", "b", "Ā", "ā", "Ă").toRegexString())
+    }
+
+    @Test
+    fun runStraddlingLatinOneBoundaryStaysFlat() {
+        // `þ`(U+00FE), `ÿ`(U+00FF), `Ā`(U+0100): consecutive, but the run starts at or below
+        // U+00FF, so it stays flat.
+        assertEquals("(?:[þÿĀ])", RegexpTrie("þ", "ÿ", "Ā").toRegexString())
+    }
+
+    @Test
+    fun twoConsecutiveCharactersStayFlat() {
+        // `[ぁあ]` is shorter than `[ぁ-あ]`; ranges only pay off from 3 characters.
+        assertEquals("(?:[ぁあ])", RegexpTrie("ぁ", "あ").toRegexString())
     }
 
     @Test
     fun optionalCharacterClassRange() {
-        assertEquals("(?:x[a-c]?)", RegexpTrie("x", "xa", "xb", "xc").toRegexString())
+        assertEquals("(?:x[ぁ-ぃ]?)", RegexpTrie("x", "xぁ", "xあ", "xぃ").toRegexString())
     }
 
     @Test

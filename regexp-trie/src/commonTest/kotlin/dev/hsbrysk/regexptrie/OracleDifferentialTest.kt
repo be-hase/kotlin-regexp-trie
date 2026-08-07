@@ -15,16 +15,23 @@ import kotlin.test.assertEquals
 class OracleDifferentialTest {
     @Test
     fun denseAlphabet() {
-        // Consecutive letters: single-character word sets and shared prefixes produce flat
-        // classes and ranges.
+        // Consecutive ASCII letters: single-character word sets and shared prefixes produce
+        // (always flat) character classes.
         runTrials(alphabet = ('a'..'e').map { it.toString() }, seed = 1)
     }
 
     @Test
     fun classMetaCharacters() {
-        // `,`(0x2C), `-`(0x2D), `.`(0x2E) and `Z[\]^_`(0x5A-0x5F): consecutive runs whose
-        // endpoints and members need class escaping.
+        // `,`(0x2C), `-`(0x2D), `.`(0x2E) and `Z[\]^_`(0x5A-0x5F): consecutive runs (kept flat)
+        // whose members need class escaping.
         runTrials(alphabet = ",-.Z[\\]^_".map { it.toString() }, seed = 2)
+    }
+
+    @Test
+    fun consecutiveKanaAlphabet() {
+        // `ぁ`(U+3041)..`ぉ`(U+3049): consecutive code points above U+00FF, the only region
+        // where range compression fires.
+        runTrials(alphabet = ('ぁ'..'ぉ').map { it.toString() }, seed = 4)
     }
 
     @Test

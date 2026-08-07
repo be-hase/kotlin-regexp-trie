@@ -88,8 +88,10 @@ val anchored = Regex("^" + trie.toRegexString() + "$")
 - **Empty string** — adding `""` makes the whole pattern optional, e.g.
   `RegexpTrie("foo", "")` produces `(?:(?:foo)?)`.
 - **Character classes** — sibling single-character branches are merged into a character class,
-  and runs of 3+ consecutive code points collapse into ranges: `RegexpTrie("a", "b", "c", "x")`
-  produces `(?:[a-cx])`.
+  and runs of 3+ consecutive code points above U+00FF collapse into ranges:
+  `RegexpTrie("ぁ", "あ", "ぃ")` produces `(?:[ぁ-ぃ])`. ASCII/Latin-1 runs intentionally stay
+  flat (`RegexpTrie("a", "b", "c")` produces `(?:[abc])`): below U+0100 the JVM compiles an
+  enumerated class to a bitmap with O(1) membership tests, which beats a range.
 - **Portable escaping** — each regex meta character is escaped individually (no platform-specific
   constructs like the JVM's `\Q...\E`), so the generated pattern is identical and valid on every
   Kotlin platform.
@@ -99,11 +101,13 @@ val anchored = Regex("^" + trie.toRegexString() + "$")
 
 ## Benchmark
 
-Scanning text for a 1,000-word keyword list is **~24× faster on the JVM, ~39× on Kotlin/Native
-and ~84× on Wasm** than a naive `word1|word2|...` alternation (on JS the gap is marginal because
-V8 already optimizes alternations aggressively). Character-class ranges don't change match speed,
-but they shrink the generated pattern by ~37% on range-friendly vocabularies such as sequential
-id lists. See [benchmark/RESULTS.md](benchmark/RESULTS.md) for full results and methodology.
+Scanning text for a 1,000-word keyword list is **~22× faster on the JVM, ~41× on Kotlin/Native
+and ~69× on Wasm** than a naive `word1|word2|...` alternation (on JS the gap is marginal because
+V8 already optimizes alternations aggressively). Character-class ranges — applied only above
+U+00FF — are ~17% faster than flat classes on the JVM and identical elsewhere, while shrinking
+the pattern by ~66% on range-friendly vocabularies such as sequential kana ids; ASCII classes
+stay flat to keep the JVM's bitmap fast path. See [benchmark/RESULTS.md](benchmark/RESULTS.md)
+for full results and methodology.
 
 ## Supported platforms
 
