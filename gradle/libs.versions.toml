@@ -1,7 +1,7 @@
 [versions]
 detekt = "1.23.8"
 kotlin-core = "2.4.10"
-kotlinx-benchmark = "0.4.17"
+kotlinx-benchmark = "0.5.0"
 kover = "0.9.11"
 ktlint = "1.8.0"
 
